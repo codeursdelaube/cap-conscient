@@ -1,92 +1,173 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ZoomIn, X } from "lucide-react";
-import { galleryImages as gallery, type GalleryImage } from "@/data/gallery";
+import { ChevronLeft, ChevronRight, Expand, X, ArrowRight } from "lucide-react";
+import { galleryImages } from "@/data/gallery";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/utils";
+
+const featured = galleryImages.slice(0, 6);
+// Mosaïque : tailles alternées sur desktop
+const spans = [
+  "md:col-span-2 md:row-span-2",
+  "",
+  "",
+  "md:row-span-2",
+  "md:row-span-2",
+  "col-span-2",
+];
 
 export function Gallery() {
-  const featured = gallery.slice(0, 6);
-  const [selected, setSelected] = useState<GalleryImage | null>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastIndex = useRef(0);
+
+  const close = useCallback(() => setIndex(null), []);
+  const go = useCallback(
+    (dir: 1 | -1) => setIndex((i) => (i === null ? i : (i + dir + featured.length) % featured.length)),
+    []
+  );
+
+  useEffect(() => {
+    if (index === null) return;
+    lastIndex.current = index;
+  }, [index]);
+
+  const open = index !== null;
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    const triggers = triggerRefs.current;
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      triggers[lastIndex.current]?.focus();
+    };
+  }, [open, close, go]);
+
+  const current = index !== null ? featured[index] : null;
 
   return (
-    <section className="bg-[#0A0A0A] py-20 md:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="text-center mb-12">
-          <p className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-3">Notre galerie</p>
-          <h2 className="font-serif text-4xl md:text-5xl text-[#F5EEDC] leading-tight">
-            Instants de vie partagés
-          </h2>
+    <section aria-labelledby="gallery-title" className="py-20 md:py-32">
+      <div className="container-site">
+        <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            id="gallery-title"
+            align="left"
+            eyebrow="Galerie"
+            title={<>Instants de vie <span className="italic text-terre-light">partagés.</span></>}
+          />
+          <Link href="/galerie" className="link-arrow shrink-0 text-forest">
+            Voir toute la galerie <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <ul className="grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[13rem] md:grid-cols-4 md:gap-4">
           {featured.map((img, i) => (
-            <motion.button
+            <motion.li
               key={img.id}
-              type="button"
-              onClick={() => setSelected(img)}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer text-left"
-              aria-label={`Agrandir : ${img.alt}`}
+              initial={{ opacity: 0, clipPath: "inset(12% 12% 12% 12% round 1.5rem)" }}
+              whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 1.5rem)" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 1, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className={cn(spans[i], i === 0 && "col-span-2 row-span-2")}
             >
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(max-width: 768px) 50vw, 33vw"
-                className="object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-[#06241A]/0 group-hover:bg-[#06241A]/50 transition-colors duration-300 flex items-center justify-center">
-                <ZoomIn
-                  size={30}
-                  className="text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              <button
+                ref={(el) => { triggerRefs.current[i] = el; }}
+                type="button"
+                onClick={() => setIndex(i)}
+                className="group relative h-full w-full overflow-hidden rounded-3xl bg-forest"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                 />
-              </div>
-            </motion.button>
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-cream/90 text-forest opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  <Expand size={16} />
+                </span>
+                <span className="sr-only">Agrandir la photo : {img.alt}</span>
+              </button>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
 
-      {/* Lightbox */}
+      {/* Visionneuse */}
       <AnimatePresence>
-        {selected && (
+        {current && index !== null && (
           <motion.div
+            key="lightbox"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[120] bg-[#0A0A0A]/90 backdrop-blur-sm flex items-center justify-center p-4"
+            transition={{ duration: 0.3 }}
+            onClick={close}
             role="dialog"
             aria-modal="true"
-            aria-label={selected.alt}
+            aria-label={`Photo ${index + 1} sur ${featured.length}`}
+            className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-4 bg-noir/95 p-4 backdrop-blur-sm"
           >
             <button
+              ref={closeRef}
               type="button"
-              onClick={() => setSelected(null)}
-              className="absolute top-6 right-6 text-[#F5EEDC] hover:text-[#D4AF37] transition-colors p-2"
-              aria-label="Fermer l'aperçu"
+              onClick={close}
+              className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-cream/10 text-cream hover:bg-cream/20"
             >
-              <X size={28} />
+              <X size={24} aria-hidden="true" />
+              <span className="sr-only">Fermer</span>
             </button>
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl aspect-[4/3] rounded-xl overflow-hidden border border-[#D4AF37]/30"
-            >
-              <Image
-                src={selected.src}
-                alt={selected.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 900px"
-                className="object-contain bg-[#06241A]"
-              />
-            </motion.div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-2xl"
+              >
+                <Image src={current.src} alt={current.alt} fill sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain" />
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="flex items-center gap-4" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                className="grid h-12 w-12 place-items-center rounded-full bg-cream/10 text-cream hover:bg-cream/20"
+              >
+                <ChevronLeft size={22} aria-hidden="true" />
+                <span className="sr-only">Photo précédente</span>
+              </button>
+              <p className="min-w-0 max-w-md text-center text-sm text-cream-muted" aria-live="polite">
+                {current.alt} · {index + 1}/{featured.length}
+              </p>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                className="grid h-12 w-12 place-items-center rounded-full bg-cream/10 text-cream hover:bg-cream/20"
+              >
+                <ChevronRight size={22} aria-hidden="true" />
+                <span className="sr-only">Photo suivante</span>
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

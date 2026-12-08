@@ -13,7 +13,23 @@ export function Splash() {
   const [showSkip, setShowSkip] = useState(false);
 
   useEffect(() => {
+    if (splashDone) sessionStorage.setItem("cap-splash-seen", "1");
+  }, [splashDone]);
+
+  useEffect(() => {
     if (splashDone) return;
+
+    // Splash affiché une seule fois par session
+    if (sessionStorage.getItem("cap-splash-seen") === "1") {
+      setSplashDone(true);
+      return;
+    }
+
+    // Mouvement réduit : simple fondu court
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const t = window.setTimeout(() => setSplashDone(true), 600);
+      return () => window.clearTimeout(t);
+    }
 
     const skipTimer = window.setTimeout(() => setShowSkip(true), 800);
     const safetyTimer = window.setTimeout(() => setSplashDone(true), 6000);
@@ -72,6 +88,8 @@ export function Splash() {
     <div
       ref={containerRef}
       className="fixed inset-0 z-[200] bg-[#06241A] overflow-hidden"
+      role="status"
+      aria-live="polite"
       aria-label="Chargement de CAP CONSCIENT"
     >
       {/* Full-screen splash image */}
@@ -80,7 +98,7 @@ export function Splash() {
           src="/splash.png"
           alt="CAP CONSCIENT — Association humanitaire pour l'éveil"
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -102,6 +120,7 @@ export function Splash() {
       <div className="absolute bottom-6 right-6 md:bottom-10 md:right-12 z-20 flex flex-col items-end">
         <span
           ref={percentRef}
+          aria-hidden="true"
           className="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold text-[#D4AF37] tabular-nums leading-none drop-shadow-lg"
         >
           0%

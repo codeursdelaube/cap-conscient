@@ -1,81 +1,65 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { events } from "@/data/events";
-import { MapPin } from "lucide-react";
-
-const badgeColors = ["#D4AF37", "#06241A", "#4A3223"];
-const badgeTxt = ["#06241A", "#F5EEDC", "#F5EEDC"];
-const eventImages = [
-  "/images/actions/environnement.jpg",
-  "/leadership.jpg",
-  "/enfance.jpg",
-];
+import { ArrowRight, MapPin } from "lucide-react";
+import { events, formatEventDate } from "@/data/events";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Events() {
   if (!events || events.length === 0) return null;
 
   return (
-    <section className="bg-white py-20 md:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="text-center mb-14">
-          <p className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-3">Agenda</p>
-          <h2 className="font-serif text-4xl md:text-5xl text-[#06241A] leading-tight">
-            Nos prochains événements
-          </h2>
-        </div>
+    <section aria-labelledby="events-title" className="px-2 md:px-3">
+      <div className="grain relative isolate overflow-hidden rounded-[1.75rem] bg-terre py-20 md:rounded-[2.5rem] md:py-28">
+        <div className="container-site">
+          <SectionHeading
+            id="events-title"
+            tone="dark"
+            align="left"
+            eyebrow="Agenda"
+            title={<>Nos prochains <span className="italic text-gold-light">rendez-vous.</span></>}
+          />
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {events.map((ev, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="relative rounded-xl overflow-hidden group min-h-[380px] flex flex-col justify-end"
-            >
-              {/* Background image */}
-              <div className="absolute inset-0 z-0">
-                <Image
-                  src={eventImages[i] || "/images/hero/hero-1.jpg"}
-                  alt={ev.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06241A]/95 via-[#06241A]/50 to-transparent" />
-              </div>
-
-              {/* Date badge */}
-              <div
-                className="absolute top-5 right-5 z-10 rounded-full px-3.5 py-1.5 text-xs font-sans font-semibold"
-                style={{ background: badgeColors[i], color: badgeTxt[i] }}
-              >
-                {ev.date}
-              </div>
-
-              {/* Content */}
-              <div className="relative z-10 p-6">
-                <div className="flex items-center gap-1.5 text-[#CBBFA6] text-xs font-sans mb-3">
-                  <MapPin size={12} />
-                  {ev.location}
-                </div>
-                <h3 className="font-serif text-2xl text-[#F5EEDC] leading-tight mb-3">{ev.title}</h3>
-                <p className="text-[#CBBFA6] font-sans text-sm leading-relaxed mb-5 line-clamp-2">{ev.description}</p>
-                <Link
-                  href="/agir"
-                  className="inline-flex items-center gap-1.5 text-[#D4AF37] font-sans font-semibold text-sm hover:gap-3 transition-all"
+          <ul className="mt-12 divide-y divide-cream/15 border-y border-cream/15">
+            {events.map((ev, i) => {
+              const day = formatEventDate(ev.date, { day: "2-digit", month: undefined, year: undefined });
+              const month = formatEventDate(ev.date, { day: undefined, month: "short", year: undefined });
+              return (
+                <motion.li
+                  key={ev.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  Participer →
-                </Link>
-              </div>
-            </motion.div>
-          ))}
+                  <article className="group grid items-center gap-5 py-7 md:grid-cols-[6rem_1fr_auto] md:gap-8">
+                    <div className="flex items-baseline gap-2 md:block md:text-center">
+                      <time dateTime={ev.date} className="contents">
+                        <span aria-hidden="true" className="block font-serif text-5xl leading-none text-gold-light">{day}</span>
+                        <span aria-hidden="true" className="block text-sm font-semibold uppercase tracking-[0.15em] text-cream-muted md:mt-1">
+                          {month}
+                        </span>
+                        <span className="sr-only">{formatEventDate(ev.date)}</span>
+                      </time>
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-2xl leading-snug text-cream">{ev.title}</h3>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-cream-muted md:text-base">{ev.description}</p>
+                      <p className="mt-3 flex items-center gap-1.5 text-sm text-cream/90">
+                        <MapPin size={15} aria-hidden="true" className="text-gold" />
+                        {ev.location}
+                      </p>
+                    </div>
+                    <Link href="/agir" className="btn btn-outline-light justify-self-start md:justify-self-end">
+                      Participer<span className="sr-only"> : {ev.title}</span> <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </article>
+                </motion.li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
   );
 }
-

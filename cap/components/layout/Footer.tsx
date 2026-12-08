@@ -1,120 +1,150 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { pillars } from "@/data/pillars";
 
-export function Footer() {
-  const [year, setYear] = useState(2026);
+const socialIcons: Record<string, React.ReactNode> = {
+  facebook: <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />,
+  instagram: (
+    <>
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+    </>
+  ),
+  linkedin: (
+    <>
+      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+      <circle cx="4" cy="4" r="2" />
+    </>
+  ),
+  twitter: <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />,
+};
+const socialLabels: Record<string, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  twitter: "X (Twitter)",
+};
 
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+export function Footer() {
+  // Année lue côté client seulement (compatible avec le prérendu)
+  const year = useSyncExternalStore(
+    () => () => {},
+    () => new Date().getFullYear(),
+    () => 2026
+  );
+
+  // N'affiche que les réseaux dont l'URL est renseignée dans data/site.ts
+  const socials = Object.entries(siteConfig.social).filter(([, url]) => url && url !== "#");
+  const tel = siteConfig.phone.replace(/[^\d+]/g, "");
 
   return (
-    <footer className="bg-[#06241A] border-t border-[#D4AF37]/20">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-        {/* Col 1: Brand */}
-        <div>
-          <div className="flex items-center gap-3 mb-5">
-            <div className="relative w-12 h-12 rounded-full border border-[#D4AF37]/50 overflow-hidden shrink-0">
-              <Image
-                src="/images/logo/logo-cap-conscient.jpeg"
-                alt="CAP CONSCIENT"
-                fill
-                sizes="48px"
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <div className="text-[#F5EEDC] font-sans font-bold text-sm">CAP CONSCIENT</div>
-              <div className="text-[#CBBFA6] text-[10px] tracking-widest uppercase">Association pour l&apos;éveil</div>
-            </div>
-          </div>
-          <p className="text-[#CBBFA6] text-sm leading-relaxed mb-6">
-            Communauté des Acteurs du Potentiel Conscient, association humanitaire laïque, apolitique et à but non lucratif, basée à Lomé, Togo.
+    <footer className="grain relative overflow-hidden bg-forest text-cream-muted">
+      <div aria-hidden="true" className="absolute -top-40 left-1/2 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
+
+      <div className="container-site relative pt-20 pb-10">
+        {/* Bandeau d'appel */}
+        <div className="flex flex-col gap-8 border-b border-cream/10 pb-14 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-xl font-serif text-3xl leading-tight text-cream md:text-5xl">
+            Éveiller le potentiel, <span className="italic text-gold-light">ensemble.</span>
           </p>
-          <div className="flex items-center gap-4">
-            <a href={siteConfig.social.facebook} className="text-[#CBBFA6] hover:text-[#D4AF37] transition-colors" aria-label="Facebook">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" /></svg>
-            </a>
-            <a href={siteConfig.social.instagram} className="text-[#CBBFA6] hover:text-[#D4AF37] transition-colors" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
-            </a>
-            <a href={siteConfig.social.linkedin} className="text-[#CBBFA6] hover:text-[#D4AF37] transition-colors" aria-label="LinkedIn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" /><circle cx="4" cy="4" r="2" /></svg>
-            </a>
-            <a href={siteConfig.social.twitter} className="text-[#CBBFA6] hover:text-[#D4AF37] transition-colors" aria-label="Twitter/X">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/agir" className="btn btn-gold">Faire un don</Link>
+            <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light">
+              <MessageCircle size={18} aria-hidden="true" /> WhatsApp
+              <span className="sr-only"> (nouvel onglet)</span>
             </a>
           </div>
         </div>
 
-        {/* Col 2: Navigation */}
-        <div>
-          <h3 className="text-[#D4AF37] font-sans text-xs tracking-[0.3em] uppercase mb-5">Navigation</h3>
-          <ul className="space-y-3">
-            {siteConfig.navLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-[#CBBFA6] hover:text-[#F5EEDC] transition-colors text-sm">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Col 3: Domaines d'action */}
-        <div>
-          <h3 className="text-[#D4AF37] font-sans text-xs tracking-[0.3em] uppercase mb-5">Domaines d&apos;action</h3>
-          <ul className="space-y-2.5">
-            {pillars.map((p) => (
-              <li key={p.id}>
-                <Link href={`/actions#${p.id}`} className="text-[#CBBFA6] hover:text-[#F5EEDC] transition-colors text-sm">
-                  {p.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Col 4: Contact */}
-        <div>
-          <h3 className="text-[#D4AF37] font-sans text-xs tracking-[0.3em] uppercase mb-5">Siège Social</h3>
-          <div className="space-y-4 text-[#CBBFA6] text-sm">
-            <p className="leading-relaxed">
-              {siteConfig.address}
-            </p>
-            <a href={`tel:${siteConfig.phone}`} className="flex items-center gap-2 hover:text-[#D4AF37] transition-colors">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2z" /></svg>
-              {siteConfig.phone}
-            </a>
-            <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 hover:text-[#D4AF37] transition-colors">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
-              {siteConfig.email}
-            </a>
-            <Link
-              href="/agir"
-              className="inline-flex bg-[#D4AF37] text-[#06241A] rounded-full px-5 py-2 text-sm font-sans font-semibold hover:bg-[#E8C766] transition-colors mt-2"
-            >
-              Faire un don
+        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12">
+          {/* Marque */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-3 rounded-full">
+              <span className="relative h-12 w-12 overflow-hidden rounded-full ring-1 ring-gold/50">
+                <Image src="/images/logo/logo-cap-conscient.jpeg" alt="" fill sizes="48px" className="object-cover" />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-serif text-lg font-semibold text-cream">CAP CONSCIENT</span>
+                <span className="block text-[11px] uppercase tracking-[0.2em] text-gold-light">Association pour l&apos;éveil</span>
+              </span>
             </Link>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed">
+              Communauté des Acteurs du Potentiel Conscient : association humanitaire laïque, apolitique et à but
+              non lucratif, basée à Lomé, Togo.
+            </p>
+            {socials.length > 0 && (
+              <ul className="mt-6 flex gap-2" aria-label="Réseaux sociaux">
+                {socials.map(([key, url]) => (
+                  <li key={key}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-cream/15 transition-colors hover:bg-gold hover:text-forest"
+                    >
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        {socialIcons[key]}
+                      </svg>
+                      <span className="sr-only">{socialLabels[key] ?? key} (nouvel onglet)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <nav aria-labelledby="footer-nav" className="lg:col-span-2">
+            <h2 id="footer-nav" className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Navigation</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {siteConfig.navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="transition-colors hover:text-cream">{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-actions" className="lg:col-span-3">
+            <h2 id="footer-actions" className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Domaines d&apos;action</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {pillars.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/actions#${p.id}`} className="transition-colors hover:text-cream">{p.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-2 lg:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Nous trouver</h2>
+            <address className="mt-5 space-y-4 text-sm not-italic">
+              <p className="flex gap-3">
+                <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-gold" />
+                <span className="leading-relaxed">{siteConfig.address}</span>
+              </p>
+              <a href={`tel:${tel}`} className="flex items-center gap-3 transition-colors hover:text-cream">
+                <Phone size={18} aria-hidden="true" className="shrink-0 text-gold" />
+                {siteConfig.phone}
+              </a>
+              <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 transition-colors hover:text-cream">
+                <Mail size={18} aria-hidden="true" className="shrink-0 text-gold" />
+                {siteConfig.email}
+              </a>
+            </address>
           </div>
         </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-[#D4AF37]/15 py-5 px-4 md:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[#CBBFA6] text-xs">
-          <p>© {year} CAP CONSCIENT — Association humanitaire pour l&apos;éveil. Tous droits réservés.</p>
-          <div className="flex gap-4">
-            <Link href="/mentions-legales" className="hover:text-[#D4AF37] transition-colors">Mentions légales</Link>
-            <Link href="/contact" className="hover:text-[#D4AF37] transition-colors">Contact</Link>
-          </div>
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-8 text-xs sm:flex-row">
+          <p>© {year} CAP CONSCIENT · Association humanitaire pour l&apos;éveil</p>
+          <Link href="/contact" className="inline-flex items-center gap-1 transition-colors hover:text-cream">
+            Nous écrire <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </footer>
   );
 }
-

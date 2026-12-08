@@ -1,68 +1,99 @@
 "use client";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { ArrowUpRight, HandHeart, Sprout, Users } from "lucide-react";
+
+const doors = [
+  {
+    icon: Users,
+    title: "Adhérer",
+    text: "Devenez membre et participez aux décisions et aux projets de l'association.",
+    cta: "Devenir membre",
+  },
+  {
+    icon: HandHeart,
+    title: "Être bénévole",
+    text: "Offrez vos compétences et votre temps aux communautés sur le terrain.",
+    cta: "Proposer mon aide",
+  },
+  {
+    icon: Sprout,
+    title: "Soutenir",
+    text: "Un don, même modeste, finance des actions concrètes et durables.",
+    cta: "Faire un don",
+    highlight: true,
+  },
+];
+
+function Lotus() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 100 100" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="0.6">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <ellipse key={i} cx="50" cy="28" rx="9" ry="24" transform={`rotate(${i * 45} 50 50)`} />
+      ))}
+      <circle cx="50" cy="50" r="6" />
+    </svg>
+  );
+}
 
 export function CallToAction() {
   return (
-    <section className="bg-[#06241A] py-20 md:py-28 overflow-hidden relative">
-      {/* Decorative circles */}
-      <div className="absolute left-0 top-0 w-80 h-80 rounded-full border border-[#D4AF37]/10 -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute right-0 bottom-0 w-96 h-96 rounded-full border border-[#D4AF37]/10 translate-x-1/3 translate-y-1/3" />
-      <div className="absolute right-20 top-10 w-40 h-40 rounded-full border border-[#D4AF37]/10" />
+    <section aria-labelledby="cta-title" className="px-2 pb-2 md:px-3 md:pb-3">
+      <div className="grain relative isolate overflow-hidden rounded-[1.75rem] bg-forest py-20 md:rounded-[2.5rem] md:py-28">
+        <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-[30rem] w-[30rem] text-gold/10">
+          <Lotus />
+        </div>
+        <div aria-hidden="true" className="absolute bottom-0 left-1/4 -z-10 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
 
-      <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-6 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-5"
-        >
-          Agir ensemble
-        </motion.p>
+        <div className="container-site">
+          <div className="max-w-2xl">
+            <p className="eyebrow eyebrow-dark mb-4">Agir ensemble</p>
+            <h2 id="cta-title" className="font-serif text-[2.25rem] leading-[1.1] text-cream md:text-6xl">
+              Votre soutien <span className="italic text-gold-light">change tout.</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-cream-muted">
+              Chaque adhésion, chaque heure de bénévolat, chaque don contribue à transformer durablement des vies.
+            </p>
+          </div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#F5EEDC] leading-tight mb-6"
-        >
-          Votre soutien{" "}
-          <em className="text-[#D4AF37] not-italic">change tout</em>
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-[#CBBFA6] font-sans text-lg leading-relaxed mb-10"
-        >
-          Chaque adhésion, chaque don, chaque heure bénévole contribue à transformer durablement des vies.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="flex flex-wrap items-center justify-center gap-5"
-        >
-          <Link
-            href="/agir"
-            className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#06241A] rounded-full px-8 py-4 font-sans font-semibold text-sm hover:bg-[#E8C766] transition-colors shadow-lg shadow-[#D4AF37]/20"
-          >
-            Faire un don
-          </Link>
-          <Link
-            href="/agir"
-            className="inline-flex items-center gap-2 border border-[#D4AF37]/50 text-[#D4AF37] rounded-full px-8 py-4 font-sans font-semibold text-sm hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all"
-          >
-            Devenir bénévole
-          </Link>
-        </motion.div>
+          <ul className="mt-14 grid gap-4 md:grid-cols-3">
+            {doors.map((d, i) => (
+              <motion.li
+                key={d.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Link
+                  href="/agir"
+                  className={
+                    d.highlight
+                      ? "group flex h-full flex-col rounded-3xl bg-gold p-7 text-forest transition-transform hover:-translate-y-1"
+                      : "group flex h-full flex-col rounded-3xl border border-cream/15 bg-cream/[0.04] p-7 text-cream transition-all hover:-translate-y-1 hover:border-gold/50 hover:bg-cream/[0.07]"
+                  }
+                >
+                  <span
+                    className={
+                      d.highlight
+                        ? "grid h-12 w-12 place-items-center rounded-full bg-forest text-gold"
+                        : "grid h-12 w-12 place-items-center rounded-full bg-gold/15 text-gold"
+                    }
+                  >
+                    <d.icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-6 font-serif text-2xl">{d.title}</h3>
+                  <p className={d.highlight ? "mt-2 text-forest/80" : "mt-2 text-cream-muted"}>{d.text}</p>
+                  <span className="mt-8 inline-flex items-center gap-1.5 font-semibold">
+                    {d.cta}
+                    <ArrowUpRight size={18} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
 }
-

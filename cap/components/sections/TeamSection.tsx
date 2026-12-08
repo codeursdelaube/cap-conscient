@@ -2,50 +2,51 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { team } from "@/data/team";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function TeamSection() {
   return (
-    <section className="bg-[#F5EEDC] py-20 md:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="text-center mb-14">
-          <p className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-3">Notre équipe</p>
-          <h2 className="font-serif text-4xl md:text-5xl text-[#06241A] leading-tight">
-            Les visages engagés sur le terrain
-          </h2>
-        </div>
+    <section aria-labelledby="team-title" className="bg-cream py-20 md:py-32">
+      <div className="container-site">
+        <SectionHeading
+          id="team-title"
+          eyebrow="Bureau exécutif"
+          title={<>Les visages <span className="italic text-terre-light">de l&apos;engagement.</span></>}
+          description="Une équipe de bénévoles passionnés qui porte la vision de CAP CONSCIENT au quotidien."
+        />
 
-        <div className="flex flex-wrap justify-center gap-8 md:gap-10">
+        <ul className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 md:mt-16 lg:grid-cols-5 lg:gap-5">
           {team.map((member, i) => (
-            <motion.div
+            <motion.li
               key={member.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="flex flex-col items-center text-center group w-40 md:w-44"
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="group"
             >
-              <div className="relative w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#D4AF37] transition-all duration-300 shadow-lg mb-4">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-3xl bg-forest-mid ring-1 ring-gold/30">
                 <Image
                   src={member.image}
-                  alt={member.name}
+                  alt={`Portrait de ${member.name}`}
                   fill
-                  sizes="144px"
-                  className="object-cover object-top"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <h3 className="font-serif text-base md:text-lg text-[#06241A] mb-1 leading-snug">{member.name}</h3>
-              <p className="text-[#7A5A3E] font-sans text-sm">{member.role}</p>
-            </motion.div>
+              <div className="mt-4 text-center">
+                <h3 className="font-serif text-lg leading-snug text-forest">{member.name}</h3>
+                <p className="mt-1 text-sm font-medium text-gold-ink">{member.role}</p>
+              </div>
+            </motion.li>
           ))}
-        </div>
+        </ul>
 
-        <div className="text-center mt-12">
-          <Link
-            href="/equipe"
-            className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-widest font-semibold text-[#06241A] hover:text-[#D4AF37] transition-colors"
-          >
-            Découvrir tout le bureau exécutif →
+        <div className="mt-12 text-center">
+          <Link href="/equipe" className="link-arrow text-forest">
+            Découvrir toute l&apos;équipe <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </div>

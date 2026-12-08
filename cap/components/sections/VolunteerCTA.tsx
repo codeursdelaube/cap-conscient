@@ -2,67 +2,60 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+const steps = [
+  { n: "01", title: "Contactez-nous", text: "Un message ou un appel suffit." },
+  { n: "02", title: "Choisissez", text: "Éducation, santé, environnement…" },
+  { n: "03", title: "Agissez", text: "Sur le terrain, à votre rythme." },
+];
 
 export function VolunteerCTA() {
   return (
-    <section className="relative py-28 md:py-40 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/im1.png"
-          alt="Rejoindre CAP CONSCIENT"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[#06241A]/50" />
-      </div>
+    <section aria-labelledby="volunteer-title" className="px-2 md:px-3">
+      <div className="relative isolate overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem]">
+        <Image src="/im1.png" alt="" fill sizes="100vw" className="-z-10 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-forest via-forest/85 to-forest/40" />
 
-      {/* Decorative circles */}
-      <div className="absolute left-10 top-10 w-64 h-64 rounded-full border border-[#D4AF37]/10 z-0" />
-      <div className="absolute right-10 bottom-10 w-96 h-96 rounded-full border border-[#D4AF37]/10 z-0" />
-
-      <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-6 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-5"
-        >
-          Opportunités de bénévolat
-        </motion.p>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="font-serif text-4xl md:text-6xl text-[#F5EEDC] leading-tight mb-8"
-        >
-          Rejoindre les bénévoles qui font la différence
-        </motion.h2>
-
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap items-center justify-center gap-5"
-        >
-          <Link
-            href="/agir"
-            className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#06241A] rounded-full px-8 py-4 font-sans font-semibold text-sm hover:bg-[#E8C766] transition-colors shadow-lg shadow-[#D4AF37]/20"
+        <div className="container-site grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            Devenir bénévole
-          </Link>
-          <button className="inline-flex items-center gap-3 text-[#F5EEDC] font-sans text-sm hover:text-[#D4AF37] transition-colors">
-            <span className="w-12 h-12 rounded-full border border-[#F5EEDC]/30 flex items-center justify-center hover:border-[#D4AF37] transition-colors">
-              <Play size={16} />
-            </span>
-            Regarder nos bénévoles
-          </button>
-        </motion.div>
+            <p className="eyebrow eyebrow-dark mb-4">Bénévolat</p>
+            <h2 id="volunteer-title" className="font-serif text-[2.25rem] leading-[1.1] text-cream md:text-6xl">
+              Donnez de votre temps, <span className="italic text-gold-light">recevez du sens.</span>
+            </h2>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/90">
+              Étudiants, professionnels, retraités : chaque compétence compte. Rejoignez les bénévoles qui
+              font vivre nos actions à Lomé et au-delà.
+            </p>
+            <Link href="/agir" className="btn btn-gold mt-9">
+              Devenir bénévole <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </motion.div>
+
+          <ol className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 lg:justify-self-end lg:w-full lg:max-w-sm">
+            {steps.map((s, i) => (
+              <motion.li
+                key={s.n}
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center gap-4 rounded-2xl border border-cream/15 bg-forest/50 p-5 backdrop-blur-md"
+              >
+                <span aria-hidden="true" className="font-serif text-3xl text-gold">{s.n}</span>
+                <span>
+                  <span className="block font-semibold text-cream">{s.title}</span>
+                  <span className="block text-sm text-cream-muted">{s.text}</span>
+                </span>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

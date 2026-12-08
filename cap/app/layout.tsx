@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SplashProvider } from "@/components/providers/SplashProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Splash } from "@/components/splash/Splash";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -34,18 +35,29 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#06241A",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${playfair.variable} ${jakarta.variable}`}>
       <body>
-        <SplashProvider>
-          <SmoothScroll>
-            <Splash />
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-          </SmoothScroll>
-        </SplashProvider>
+        <a href="#contenu" className="skip-link">
+          Aller au contenu
+        </a>
+        <MotionProvider>
+          <SplashProvider>
+            <SmoothScroll>
+              <Splash />
+              <Navbar />
+              <main id="contenu" tabIndex={-1} className="outline-none">
+                {children}
+              </main>
+              <Footer />
+            </SmoothScroll>
+          </SplashProvider>
+        </MotionProvider>
       </body>
     </html>
   );

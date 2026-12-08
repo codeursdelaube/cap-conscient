@@ -2,88 +2,92 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const articles = [
   {
     image: "/education.jpg",
-    category: "Éducation & Alphabétisation",
-    date: "15 Nov. 2026",
-    title: "Inauguration de notre nouvelle salle d'alphabétisation à Adidogomé",
-    excerpt: "Grâce au soutien de nos partenaires, 40 adultes bénéficieront désormais de cours d'alphabétisation dans un cadre digne et adapté.",
+    category: "Éducation",
+    date: "2026-11-15",
+    dateLabel: "15 nov. 2026",
+    title: "Une nouvelle salle d'alphabétisation à Adidogomé",
+    excerpt: "Grâce à nos partenaires, 40 adultes suivent désormais des cours dans un cadre digne et adapté.",
   },
   {
     image: "/santeprimaire.jpg",
-    category: "Santé Primaire",
-    date: "2 Nov. 2026",
-    title: "Campagne de prévention sanitaire : 500 enfants sensibilisés",
-    excerpt: "Notre équipe de santé communautaire a conduit une campagne de prévention dans 5 quartiers de Lomé, touchant plus de 500 enfants.",
+    category: "Santé",
+    date: "2026-11-02",
+    dateLabel: "2 nov. 2026",
+    title: "Prévention sanitaire : 500 enfants sensibilisés",
+    excerpt: "Notre équipe de santé communautaire est intervenue dans 5 quartiers de Lomé.",
   },
   {
     image: "/autonomisation.jpg",
     category: "Autonomisation",
-    date: "18 Oct. 2026",
-    title: "Formation en entrepreneuriat : 20 femmes créent leur coopérative",
-    excerpt: "À l'issue de notre programme de 3 mois, 20 femmes de la commune du Golfe 7 ont officiellement créé leur première coopérative agricole.",
+    date: "2026-10-18",
+    dateLabel: "18 oct. 2026",
+    title: "20 femmes créent leur coopérative agricole",
+    excerpt: "Au terme d'un programme de 3 mois, elles lancent leur activité dans la commune du Golfe 7.",
   },
 ];
 
 export function NewsSection() {
   return (
-    <section className="bg-[#FAF9F5] py-20 md:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div>
-            <p className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-3">Actualités</p>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#06241A] leading-tight">
-              Nos dernières nouvelles
-            </h2>
-          </div>
-          <Link
-            href="/actualites"
-            className="inline-flex items-center gap-2 text-[#06241A] font-sans font-semibold text-sm border-b-2 border-[#D4AF37] pb-0.5 hover:text-[#D4AF37] transition-colors shrink-0"
-          >
-            Voir toutes les actualités →
+    <section aria-labelledby="news-title" className="py-20 md:py-32">
+      <div className="container-site">
+        <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            id="news-title"
+            align="left"
+            eyebrow="Actualités"
+            title={<>Les dernières <span className="italic text-terre-light">nouvelles.</span></>}
+          />
+          <Link href="/actualites" className="link-arrow shrink-0 text-forest">
+            Toutes les actualités <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <ul className="grid gap-6 md:grid-cols-3">
           {articles.map((art, i) => (
-            <motion.article
-              key={i}
-              initial={{ opacity: 0, y: 25 }}
+            <motion.li
+              key={art.title}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="bg-white rounded-xl overflow-hidden border border-[#06241A]/10 shadow-sm hover:shadow-md hover:border-[#D4AF37]/30 transition-all group"
+              transition={{ duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="relative h-48 overflow-hidden">
-                <Image
-                  src={art.image}
-                  alt={art.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <div className="p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-[10px] font-sans font-semibold tracking-widest uppercase bg-[#D4AF37]/15 text-[#D4AF37] px-3 py-1 rounded-full">
+              <article className="group relative flex h-full flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-forest">
+                  <Image
+                    src={art.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-cream px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-forest">
                     {art.category}
                   </span>
-                  <span className="text-[#CBBFA6] text-xs font-sans">{art.date}</span>
                 </div>
-                <h3 className="font-serif text-xl text-[#06241A] leading-tight mb-3">{art.title}</h3>
-                <p className="text-[#7A5A3E] font-sans text-sm leading-relaxed mb-5 line-clamp-3">{art.excerpt}</p>
-                <Link
-                  href="/actualites"
-                  className="inline-flex items-center gap-1 text-[#D4AF37] font-sans font-semibold text-sm hover:gap-2 transition-all"
-                >
-                  Lire l&apos;article →
-                </Link>
-              </div>
-            </motion.article>
+                <div className="flex flex-1 flex-col pt-5">
+                  <time dateTime={art.date} className="text-sm text-terre-light">{art.dateLabel}</time>
+                  <h3 className="mt-2 font-serif text-2xl leading-snug text-forest">
+                    {/* Le lien couvre toute la carte */}
+                    <Link href="/actualites" className="after:absolute after:inset-0 after:content-[''] hover:underline decoration-gold decoration-2 underline-offset-4">
+                      {art.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 text-terre-light leading-relaxed">{art.excerpt}</p>
+                  <span aria-hidden="true" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
+                    Lire l&apos;article
+                    <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </article>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

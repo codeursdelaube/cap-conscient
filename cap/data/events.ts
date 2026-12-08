@@ -33,3 +33,16 @@ export const events: Event[] = [
       "Une semaine d'activités éducatives et ludiques pour les enfants des communautés rurales.",
   },
 ];
+
+/** "2027-01-15" → "15 janvier 2027" */
+export function formatEventDate(iso: string, opts?: Intl.DateTimeFormatOptions): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+    ...opts,
+  }).format(date);
+}
