@@ -18,7 +18,7 @@ export const team: TeamMember[] = [
   {
     name: "LOGOSSOU Kossiwa Claire",
     role: "Trésorière",
-    image: "/membres/tresoriere.png",
+    image: "/membres/tresoriere.jpeg",
   },
   {
     name: "KUAOVI Ohini",
