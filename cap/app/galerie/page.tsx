@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { galleryImages } from "@/data/gallery";
 
-export const metadata: Metadata = { title: "Galerie — CAP CONSCIENT" };
+export const metadata: Metadata = {
+  title: "Galerie — CAP CONSCIENT",
+  description:
+    "Retour en images sur les actions humanitaires et communautaires de CAP CONSCIENT au Togo.",
+};
 
 export default function GaleriePage() {
   return (

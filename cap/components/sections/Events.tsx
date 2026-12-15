@@ -32,7 +32,7 @@ export function Events() {
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <article className="group grid items-center gap-5 py-7 md:grid-cols-[6rem_1fr_auto] md:gap-8">
+                  <article className="group grid items-center gap-5 py-7 transition-transform duration-300 ease-out hover:-translate-y-0.5 md:grid-cols-[6rem_1fr_auto] md:gap-8">
                     <div className="flex items-baseline gap-2 md:block md:text-center">
                       <time dateTime={ev.date} className="contents">
                         <span aria-hidden="true" className="block font-serif text-5xl leading-none text-gold-light">{day}</span>

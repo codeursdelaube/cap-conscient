@@ -1,106 +1,138 @@
 "use client";
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ChevronLeft, ChevronRight, User } from "lucide-react";
 import { testimonials } from "@/data/testimonials";
-import { cn } from "@/lib/utils";
+import { MOTION_CONFIG } from "@/lib/motion";
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
-  if (testimonials.length === 0) return null;
+  const [direction, setDirection] = useState(1);
+  const prefersReduced = useReducedMotion();
 
-  const t = testimonials[index];
-  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
-  const initials = (name: string) =>
-    name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+  const total = testimonials.length;
+  const current = testimonials[index];
+
+  function goTo(nextIndex: number, dir: number) {
+    setDirection(dir);
+    setIndex((nextIndex + total) % total);
+  }
 
   return (
-    <section aria-labelledby="testimonials-title" className="py-20 md:py-32">
-      <div className="container-site">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <p className="eyebrow mb-4">Témoignages</p>
-            <h2 id="testimonials-title" className="font-serif text-[2.25rem] leading-[1.1] text-forest md:text-5xl">
-              Ils racontent <span className="italic text-terre-light">le changement.</span>
-            </h2>
-            <div className="mt-8 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                className="grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-forest/25 text-forest transition-colors hover:border-forest hover:bg-forest hover:text-cream"
-              >
-                <ChevronLeft size={20} aria-hidden="true" />
-                <span className="sr-only">Témoignage précédent</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                className="grid h-12 w-12 place-items-center rounded-full bg-forest text-cream transition-colors hover:bg-forest-soft"
-              >
-                <ChevronRight size={20} aria-hidden="true" />
-                <span className="sr-only">Témoignage suivant</span>
-              </button>
-              <p className="ml-2 text-sm tabular-nums text-terre-light" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
-              </p>
+    <section
+      aria-labelledby="testimonials-title"
+      className="bg-[#F8F5EE] py-20 md:py-28 overflow-hidden"
+    >
+      <div className="max-w-4xl mx-auto px-4 md:px-6">
+        <div className="text-center mb-12">
+          <p className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-3">
+            Témoignages
+          </p>
+          <h2
+            id="testimonials-title"
+            className="font-serif text-4xl md:text-5xl text-[#06241A] leading-tight"
+          >
+            Ce qu&apos;ils disent de nous
+          </h2>
+        </div>
+
+        <div className="relative bg-white rounded-2xl p-8 md:p-12 border border-[#06241A]/10 shadow-sm">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex gap-1" aria-label="Note 5 sur 5">
+              {Array.from({ length: 5 }).map((_, s) => (
+                <svg
+                  key={s}
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="#D4AF37"
+                  aria-hidden="true"
+                >
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              ))}
             </div>
+            <span className="font-sans text-xs font-semibold tracking-widest text-[#7A5A3E] tabular-nums">
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
           </div>
 
-          <div className="lg:col-span-8">
-            <div
-              className="relative overflow-hidden rounded-[2rem] bg-forest p-8 md:p-12"
-              aria-live="polite"
-              aria-atomic="true"
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={current.id}
+              initial={
+                prefersReduced
+                  ? false
+                  : { opacity: 0, x: direction * MOTION_CONFIG.distance.sm }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                prefersReduced
+                  ? undefined
+                  : { opacity: 0, x: -direction * MOTION_CONFIG.distance.sm }
+              }
+              transition={{
+                duration: MOTION_CONFIG.duration.fast,
+                ease: MOTION_CONFIG.ease,
+              }}
             >
-              <Quote aria-hidden="true" size={120} className="absolute -right-4 -top-4 text-gold/10" strokeWidth={1} />
-              <AnimatePresence mode="wait">
-                <motion.figure
+              <blockquote className="text-[#4A3223] font-serif italic text-xl md:text-2xl leading-relaxed mb-8">
+                «&thinsp;{current.quote}&thinsp;»
+              </blockquote>
+
+              <div className="h-px bg-[#D4AF37]/30 mb-6" />
+
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full bg-[#06241A]/10 border-2 border-[#D4AF37]/50 flex items-center justify-center text-[#06241A] shrink-0">
+                  <User className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[#06241A] font-sans font-semibold text-sm">
+                    {current.author}
+                  </p>
+                  <p className="text-[#7A5A3E] font-sans text-xs">{current.role}</p>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Controls */}
+          <div className="mt-8 flex items-center justify-between pt-4 border-t border-[#06241A]/10">
+            <div className="flex items-center gap-2" role="tablist" aria-label="Choisir un témoignage">
+              {testimonials.map((t, i) => (
+                <button
                   key={t.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative"
-                >
-                  <blockquote className="font-serif text-2xl leading-snug text-cream md:text-[2rem]">
-                    « {t.quote} »
-                  </blockquote>
-                  <figcaption className="mt-8 flex items-center gap-4">
-                    <span
-                      aria-hidden="true"
-                      className="grid h-12 w-12 place-items-center rounded-full bg-gold font-semibold text-forest"
-                    >
-                      {initials(t.author)}
-                    </span>
-                    <span>
-                      <span className="block font-semibold text-cream">{t.author}</span>
-                      <span className="block text-sm text-cream-muted">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </motion.figure>
-              </AnimatePresence>
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`Témoignage ${i + 1} sur ${total}`}
+                  onClick={() => goTo(i, i >= index ? 1 : -1)}
+                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                    i === index
+                      ? "w-7 bg-[#06241A]"
+                      : "w-2.5 bg-[#06241A]/20 hover:bg-[#D4AF37]"
+                  }`}
+                />
+              ))}
             </div>
 
-            {/* Pastilles */}
-            <div className="mt-5 flex gap-2">
-              {testimonials.map((item, i) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-current={i === index ? "true" : undefined}
-                  className="grid h-6 place-items-center"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "block h-1.5 rounded-full transition-all duration-300",
-                      i === index ? "w-10 bg-forest" : "w-5 bg-forest/20 hover:bg-forest/40"
-                    )}
-                  />
-                  <span className="sr-only">Afficher le témoignage de {item.author}</span>
-                </button>
-              ))}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => goTo(index - 1, -1)}
+                aria-label="Témoignage précédent"
+                className="w-10 h-10 rounded-full border border-[#06241A]/15 flex items-center justify-center text-[#06241A] hover:border-[#D4AF37] hover:bg-[#F5EEDC] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(index + 1, 1)}
+                aria-label="Témoignage suivant"
+                className="w-10 h-10 rounded-full border border-[#06241A]/15 flex items-center justify-center text-[#06241A] hover:border-[#D4AF37] hover:bg-[#F5EEDC] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
         </div>

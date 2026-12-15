@@ -23,26 +23,105 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+  "https://capconscient.org";
+
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "CAP CONSCIENT — Association humanitaire pour l'éveil",
   description:
     "CAP CONSCIENT est une association humanitaire basée à Lomé (Togo), dédiée à promouvoir le développement communautaire et éveiller le potentiel de chaque personne.",
+  keywords: [
+    "CAP CONSCIENT",
+    "Communauté des Acteurs du Potentiel Conscient",
+    "association humanitaire Togo",
+    "ONG Lomé",
+    "développement communautaire Togo",
+    "éducation alphabétisation Lomé",
+    "formation professionnelle Togo",
+    "faire un don Togo",
+  ],
+  authors: [{ name: "CAP CONSCIENT" }],
+  creator: "CAP CONSCIENT",
+  publisher: "CAP CONSCIENT",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "CAP CONSCIENT",
+    title: "CAP CONSCIENT — Association humanitaire pour l'éveil",
     description: "Éveiller le potentiel, transformer les communautés.",
+    url: SITE_URL,
+    siteName: "CAP CONSCIENT",
     locale: "fr_FR",
     type: "website",
+    images: [
+      {
+        url: "/im10.jpg",
+        width: 1200,
+        height: 630,
+        alt: "CAP CONSCIENT — Association humanitaire à Lomé, Togo",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "CAP CONSCIENT — Association humanitaire pour l'éveil",
+    description: "Éveiller le potentiel, transformer les communautés.",
+    images: ["/im10.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
 };
 
 export const viewport: Viewport = {
   themeColor: "#06241A",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: "CAP CONSCIENT",
+  alternateName: "Communauté des Acteurs du Potentiel Conscient",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.jpeg`,
+  description:
+    "Association humanitaire laïque, apolitique et à but non lucratif basée à Lomé (Togo), engagée dans l'éducation, la formation professionnelle, la santé primaire, l'enfance, le leadership, l'environnement et l'autonomisation.",
+  telephone: "+22899011901",
+  email: "contact@capconscient.org",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress:
+      "Quartier Adidogomé Apédokoé, non loin d'EBOMAF, Commune du Golfe 7",
+    addressLocality: "Lomé",
+    addressRegion: "Préfecture du Golfe",
+    addressCountry: "TG",
+  },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${playfair.variable} ${jakarta.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <a href="#contenu" className="skip-link">
           Aller au contenu
         </a>

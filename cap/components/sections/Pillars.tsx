@@ -39,7 +39,7 @@ export function Pillars() {
               >
                 <Link
                   href={`/actions#${pillar.id}`}
-                  className="group relative flex h-full flex-col justify-end overflow-hidden rounded-[1.75rem] bg-forest p-6 md:p-7"
+                  className="group relative flex h-full flex-col justify-end overflow-hidden rounded-[1.75rem] bg-forest p-6 md:p-7 transition-transform duration-300 ease-out hover:-translate-y-1"
                 >
                   <Image
                     src={pillar.image}
@@ -55,7 +55,7 @@ export function Pillars() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="absolute right-6 top-6 grid h-11 w-11 place-items-center rounded-full bg-gold text-forest opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:right-7 md:top-7"
+                    className="absolute right-6 top-6 grid h-11 w-11 place-items-center rounded-full bg-gold text-forest opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:opacity-100 md:right-7 md:top-7"
                   >
                     <ArrowUpRight size={20} />
                   </span>
@@ -78,7 +78,7 @@ export function Pillars() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="md:col-span-2"
           >
             <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gold p-7">

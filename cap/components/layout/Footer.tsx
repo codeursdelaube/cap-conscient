@@ -53,7 +53,7 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/agir" className="btn btn-gold">Faire un don</Link>
-            <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light">
+            <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light animate-[pulse_3s_ease-in-out_infinite]">
               <MessageCircle size={18} aria-hidden="true" /> WhatsApp
               <span className="sr-only"> (nouvel onglet)</span>
             </a>
@@ -102,7 +102,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {siteConfig.navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-cream">{link.label}</Link>
+                  <Link href={link.href} className="transition-colors hover:text-cream hover:underline underline-offset-4 decoration-gold/60">{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -113,7 +113,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {pillars.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/actions#${p.id}`} className="transition-colors hover:text-cream">{p.title}</Link>
+                  <Link href={`/actions#${p.id}`} className="transition-colors hover:text-cream hover:underline underline-offset-4 decoration-gold/60">{p.title}</Link>
                 </li>
               ))}
             </ul>
