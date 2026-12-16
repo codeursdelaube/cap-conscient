@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Script from "next/script";
 import { CheckCircle2, HeartHandshake, Loader2, Send, ShieldCheck, Users } from "lucide-react";
 import { pillars } from "@/data/pillars";
@@ -9,15 +9,8 @@ type EngagementType = "adhesion" | "benevolat";
 declare global {
   interface Window {
     grecaptcha?: {
-      render: (
-        container: HTMLElement,
-        params: {
-          sitekey: string;
-          callback: (token: string) => void;
-          "expired-callback": () => void;
-        }
-      ) => number;
-      reset: (widgetId?: number) => void;
+      ready: (cb: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
     };
   }
 }
@@ -37,11 +30,6 @@ export function MembershipForm() {
   const [motivation, setMotivation] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
 
-  const [recaptchaToken, setRecaptchaToken] = useState("");
-  const [recaptchaReady, setRecaptchaReady] = useState(false);
-  const recaptchaRef = useRef<HTMLDivElement | null>(null);
-  const widgetIdRef = useRef<number | null>(null);
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -60,35 +48,32 @@ export function MembershipForm() {
     return () => window.removeEventListener("hashchange", syncFromHash);
   }, []);
 
-  // Render Google reCAPTCHA widget when script loads
-  useEffect(() => {
-    if (!RECAPTCHA_SITE_KEY || !recaptchaReady || !recaptchaRef.current) return;
-    if (widgetIdRef.current !== null || !window.grecaptcha?.render) return;
-
-    widgetIdRef.current = window.grecaptcha.render(recaptchaRef.current, {
-      sitekey: RECAPTCHA_SITE_KEY,
-      callback: (token: string) => {
-        setRecaptchaToken(token);
-        setError(null);
-      },
-      "expired-callback": () => {
-        setRecaptchaToken("");
-      },
-    });
-  }, [recaptchaReady]);
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setSuccess(null);
 
-    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
-      setError("Veuillez cocher la case « Je ne suis pas un robot » (reCAPTCHA).");
-      return;
-    }
-
     setLoading(true);
     try {
+      const expectedAction =
+        type === "adhesion" ? "adhesion_submit" : "benevolat_submit";
+      let recaptchaToken = "";
+
+      if (RECAPTCHA_SITE_KEY) {
+        if (!window.grecaptcha) {
+          setError("Le module de sécurité reCAPTCHA v3 est en cours de chargement, veuillez réessayer.");
+          setLoading(false);
+          return;
+        }
+        recaptchaToken = await new Promise<string>((resolve, reject) => {
+          window.grecaptcha!.ready(() => {
+            window.grecaptcha!
+              .execute(RECAPTCHA_SITE_KEY, { action: expectedAction })
+              .then(resolve, reject);
+          });
+        });
+      }
+
       const res = await fetch("/api/membership", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -103,6 +88,7 @@ export function MembershipForm() {
           availability,
           motivation,
           recaptchaToken,
+          recaptchaAction: expectedAction,
           website,
         }),
       });
@@ -125,10 +111,6 @@ export function MembershipForm() {
       setCity("");
       setProfession("");
       setMotivation("");
-      setRecaptchaToken("");
-      if (widgetIdRef.current !== null && window.grecaptcha?.reset) {
-        window.grecaptcha.reset(widgetIdRef.current);
-      }
     } catch {
       setError("Impossible de contacter le serveur. Veuillez réessayer.");
     } finally {
@@ -143,9 +125,8 @@ export function MembershipForm() {
     >
       {RECAPTCHA_SITE_KEY && (
         <Script
-          src="https://www.google.com/recaptcha/api.js?render=explicit"
+          src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`}
           strategy="afterInteractive"
-          onLoad={() => setRecaptchaReady(true)}
         />
       )}
 
@@ -384,13 +365,6 @@ export function MembershipForm() {
           />
         </div>
 
-        {/* Google reCAPTCHA v2 */}
-        {RECAPTCHA_SITE_KEY && (
-          <div className="pt-1">
-            <div ref={recaptchaRef} />
-          </div>
-        )}
-
         {error && (
           <p className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-sans text-red-700">
             {error}
@@ -400,7 +374,7 @@ export function MembershipForm() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
           <p className="inline-flex items-center gap-2 text-xs font-sans text-[#7A5A3E]">
             <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" />
-            Formulaire protégé contre le spam (reCAPTCHA).
+            Formulaire protégé par Google reCAPTCHA v3.
           </p>
 
           <button

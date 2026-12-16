@@ -11,10 +11,17 @@ interface MembershipPayload {
   availability?: string;
   motivation?: string;
   recaptchaToken?: string;
+  recaptchaAction?: string;
   website?: string; // honeypot
 }
 
-async function verifyRecaptcha(token: string, secretKey: string): Promise<boolean> {
+const RECAPTCHA_MIN_SCORE = 0.5;
+
+async function verifyRecaptchaV3(
+  token: string,
+  secretKey: string,
+  expectedAction?: string
+): Promise<boolean> {
   const params = new URLSearchParams({
     secret: secretKey,
     response: token,
@@ -28,7 +35,14 @@ async function verifyRecaptcha(token: string, secretKey: string): Promise<boolea
   });
 
   const data = await res.json().catch(() => null);
-  return Boolean(data?.success);
+  if (!data?.success) return false;
+  if (typeof data?.score === "number" && data.score < RECAPTCHA_MIN_SCORE) {
+    return false;
+  }
+  if (expectedAction && data?.action && data.action !== expectedAction) {
+    return false;
+  }
+  return true;
 }
 
 export async function POST(request: NextRequest) {
@@ -74,16 +88,18 @@ export async function POST(request: NextRequest) {
   const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY?.trim();
   if (recaptchaSecret) {
     const token = (body.recaptchaToken ?? "").trim();
+    const expectedAction =
+      type === "Adhésion" ? "adhesion_submit" : "benevolat_submit";
     if (!token) {
       return NextResponse.json(
-        { error: "Veuillez valider le reCAPTCHA avant d'envoyer le formulaire." },
+        { error: "Jeton reCAPTCHA v3 manquant." },
         { status: 400 }
       );
     }
-    const valid = await verifyRecaptcha(token, recaptchaSecret);
+    const valid = await verifyRecaptchaV3(token, recaptchaSecret, expectedAction);
     if (!valid) {
       return NextResponse.json(
-        { error: "La vérification reCAPTCHA a échoué. Veuillez réessayer." },
+        { error: "La vérification reCAPTCHA v3 a échoué. Veuillez réessayer." },
         { status: 400 }
       );
     }
