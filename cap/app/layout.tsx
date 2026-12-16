@@ -5,7 +5,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SplashProvider } from "@/components/providers/SplashProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { Splash } from "@/components/splash/Splash";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 
 const playfair = Playfair_Display({
@@ -61,18 +60,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/im10.jpg",
-        width: 1200,
-        height: 630,
-        alt: "CAP CONSCIENT — Association humanitaire à Lomé, Togo",
+        url: "/images/logo/logo-cap-conscient.jpeg",
+        width: 800,
+        height: 800,
+        alt: "Logo CAP CONSCIENT — Association humanitaire à Lomé, Togo",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "CAP CONSCIENT — Association humanitaire pour l'éveil",
     description: "Éveiller le potentiel, transformer les communautés.",
-    images: ["/im10.jpg"],
+    images: ["/images/logo/logo-cap-conscient.jpeg"],
   },
   robots: {
     index: true,
@@ -129,7 +128,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           <SplashProvider>
             <SmoothScroll>
-              <Splash />
               <Navbar />
               <main id="contenu" tabIndex={-1} className="outline-none">
                 {children}

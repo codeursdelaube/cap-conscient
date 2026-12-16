@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Users, HeartHandshake, Sprout } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { DonationBox } from "@/components/sections/DonationBox";
+import { MembershipForm } from "@/components/sections/MembershipForm";
 
 export const metadata: Metadata = {
   title: "Agir — CAP CONSCIENT",
@@ -15,15 +16,15 @@ const actionCards = [
     title: "Adhérer",
     desc: "Rejoignez la communauté CAP CONSCIENT et participez activement à nos projets.",
     icon: Users,
-    href: "/contact",
-    cta: "Nous contacter",
+    href: "#adhesion",
+    cta: "Remplir le formulaire",
   },
   {
     title: "Bénévolat",
     desc: "Mettez vos compétences au service des communautés sur le terrain.",
     icon: HeartHandshake,
-    href: "/contact",
-    cta: "Proposer mon aide",
+    href: "#benevolat",
+    cta: "Devenir bénévole",
   },
   {
     title: "Faire un don",
@@ -64,6 +65,8 @@ export default function AgirPage() {
               </div>
             ))}
           </div>
+
+          <MembershipForm />
 
           <Suspense fallback={<div className="bg-white rounded-2xl p-10 text-center font-sans text-sm text-[#7A5A3E]">Chargement du module de don...</div>}>
             <DonationBox />

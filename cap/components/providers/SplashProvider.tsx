@@ -6,10 +6,10 @@ interface SplashCtx {
   setSplashDone: (v: boolean) => void;
 }
 
-const Ctx = createContext<SplashCtx>({ splashDone: false, setSplashDone: () => {} });
+const Ctx = createContext<SplashCtx>({ splashDone: true, setSplashDone: () => {} });
 
 export function SplashProvider({ children }: { children: ReactNode }) {
-  const [splashDone, setSplashDone] = useState(false);
+  const [splashDone, setSplashDone] = useState(true);
 
   const handleDone = useCallback((v: boolean) => {
     setSplashDone(v);
