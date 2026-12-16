@@ -28,7 +28,8 @@ const SITE_URL =
   "https://capconscient.org";
 
 const googleVerification =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "8rbZk5awaOwV4dPDrLRVSBweU0HejLT8jJUqtBTZnhw";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -84,9 +85,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  ...(googleVerification
-    ? { verification: { google: googleVerification } }
-    : {}),
+  verification: {
+    google: googleVerification,
+  },
 };
 
 export const viewport: Viewport = {
