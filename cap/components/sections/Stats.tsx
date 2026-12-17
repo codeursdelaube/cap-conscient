@@ -1,7 +1,7 @@
 "use client";
+
 import { useEffect, useRef } from "react";
 import { Baby, GraduationCap, TreePine, HandHeart } from "lucide-react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { stats } from "@/data/stats";
 
 const icons = [Baby, GraduationCap, TreePine, HandHeart];
@@ -12,32 +12,56 @@ export function Stats() {
   const numbersRef = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    let frameId = 0;
+    let started = false;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const showFinalValues = () => {
       numbersRef.current.forEach((el, i) => {
         if (el) el.textContent = fmt(stats[i].value);
       });
+    };
+
+    const animateValues = () => {
+      const startTime = performance.now();
+      const duration = 1500;
+
+      const frame = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - (1 - progress) ** 3;
+        numbersRef.current.forEach((el, i) => {
+          if (el) el.textContent = fmt(Math.round(stats[i].value * eased));
+        });
+        if (progress < 1) frameId = window.requestAnimationFrame(frame);
+      };
+
+      frameId = window.requestAnimationFrame(frame);
+    };
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      showFinalValues();
       return;
     }
 
-    const ctx = gsap.context(() => {
-      numbersRef.current.forEach((el, i) => {
-        if (!el) return;
-        const proxy = { val: 0 };
-        gsap.to(proxy, {
-          val: stats[i].value,
-          duration: 2.2,
-          ease: "power3.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
-          onUpdate: () => {
-            el.textContent = fmt(Math.round(proxy.val));
-          },
-        });
-      });
-    }, sectionRef);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+          observer.disconnect();
+          animateValues();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(section);
 
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (

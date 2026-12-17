@@ -206,6 +206,37 @@ p {
   animation-play-state: paused;
 }
 
+/* Lightweight CSS-only intro effects. */
+.splash-screen {
+  animation: splash-enter 700ms cubic-bezier(.22, 1, .36, 1) both;
+  will-change: opacity, transform;
+}
+.splash-screen__image {
+  animation: splash-image 3s ease-out both;
+  will-change: transform, opacity;
+}
+.splash-screen__progress {
+  animation: splash-progress 2.4s cubic-bezier(.22, 1, .36, 1) both;
+}
+.splash-screen--exit {
+  animation: splash-exit 800ms cubic-bezier(.76, 0, .24, 1) both;
+}
+@keyframes splash-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes splash-image {
+  from { opacity: .72; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes splash-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes splash-exit {
+  to { opacity: 0; transform: translate3d(0, -100%, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -214,4 +245,7 @@ p {
     scroll-behavior: auto !important;
   }
   .btn:hover { transform: none; }
+  .splash-screen, .splash-screen__image, .splash-screen__progress {
+    animation-duration: 0.01ms !important;
+  }
 }
