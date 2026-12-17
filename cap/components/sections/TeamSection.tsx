@@ -1,62 +1,34 @@
-"use client";
-import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { team } from "@/data/team";
-import { MOTION_CONFIG } from "@/lib/motion";
+import { TeamGrid } from "@/components/sections/TeamGrid";
 
 export function TeamSection() {
-  const prefersReduced = useReducedMotion();
-
   return (
-    <section className="bg-[#F5EEDC] py-20 md:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="text-center mb-14">
-          <p className="text-[#D4AF37] font-sans text-xs tracking-[0.4em] uppercase mb-3">
+    <section className="relative isolate overflow-hidden bg-[#071D17] py-20 md:py-28">
+      <div className="pointer-events-none absolute -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-[#D4AF37]/[0.06] blur-[100px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-[#1C6B4D]/20 blur-[100px]" />
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <div className="mb-12 text-center md:mb-14">
+          <p className="mb-3 font-sans text-xs uppercase tracking-[0.4em] text-[#E8C766]">
             Notre équipe
           </p>
-          <h2 className="font-serif text-4xl md:text-5xl text-[#06241A] leading-tight">
+          <h2 className="font-serif text-4xl leading-tight text-[#F5EEDC] md:text-5xl">
             Les visages engagés sur le terrain
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#CBBFA6] md:text-base">
+            Des femmes et des hommes réunis par la volonté de faire grandir le
+            potentiel de chaque communauté.
+          </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
-          {team.map((member, i) => (
-            <motion.article
-              key={member.name}
-              initial={prefersReduced ? false : { opacity: 0, y: MOTION_CONFIG.distance.sm }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={MOTION_CONFIG.viewport}
-              transition={{
-                duration: MOTION_CONFIG.duration.base,
-                delay: i * MOTION_CONFIG.stagger.tight,
-                ease: MOTION_CONFIG.ease,
-              }}
-              className="group flex flex-col text-left"
-            >
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#06241A]/5 border border-[#06241A]/10 group-hover:border-[#D4AF37] transition-colors duration-300 shadow-sm mb-4">
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-              </div>
-              <h3 className="font-serif text-base md:text-lg text-[#06241A] mb-1 leading-snug">
-                {member.name}
-              </h3>
-              <p className="text-[#7A5A3E] font-sans text-sm">{member.role}</p>
-            </motion.article>
-          ))}
-        </div>
+        <TeamGrid />
 
-        <div className="text-center mt-12">
+        <div className="mt-12 text-center">
           <Link
             href="/equipe"
-            className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-widest font-semibold text-[#06241A] hover:text-[#D4AF37] transition-colors"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 px-6 py-3 font-sans text-xs font-semibold uppercase tracking-widest text-[#F5EEDC] transition-all duration-300 hover:border-[#E8C766] hover:bg-[#D4AF37]/10 hover:text-[#E8C766]"
           >
-            Découvrir tout le bureau exécutif →
+            Découvrir tout le bureau exécutif
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
         </div>
       </div>

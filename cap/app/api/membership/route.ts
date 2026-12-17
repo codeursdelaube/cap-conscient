@@ -122,13 +122,15 @@ export async function POST(request: NextRequest) {
   const excelWebhookUrl = process.env.EXCEL_WEBHOOK_URL?.trim();
   if (excelWebhookUrl) {
     try {
+      const webhookSecret = process.env.EXCEL_WEBHOOK_SECRET?.trim();
       const forwardRes = await fetch(excelWebhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(excelRow),
+        body: JSON.stringify({ ...excelRow, webhookSecret }),
         cache: "no-store",
       });
-      if (!forwardRes.ok) {
+      const forwardBody = await forwardRes.json().catch(() => null);
+      if (!forwardRes.ok || forwardBody?.ok === false) {
         return NextResponse.json(
           { error: "Erreur lors de l'enregistrement vers le fichier Excel." },
           { status: 502 }

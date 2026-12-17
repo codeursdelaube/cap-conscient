@@ -30,4 +30,14 @@ export const team: TeamMember[] = [
     role: "Chargé de Communication",
     image: "/membres/chargedecom.png",
   },
+  {
+    name: "AGBANAMA Nassi",
+    role: "Conseillère spéciale",
+    image: "/membres/agbanama-nassi.jpeg",
+  },
+  {
+    name: "AGBOTO Rosaline",
+    role: "Conseillère spéciale adjointe",
+    image: "/membres/agboto-rosaline.jpeg",
+  },
 ];
