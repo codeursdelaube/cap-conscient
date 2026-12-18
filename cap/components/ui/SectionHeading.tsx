@@ -1,4 +1,7 @@
+"use client";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { MOTION_CONFIG } from "@/lib/motion";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -21,8 +24,14 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   const dark = tone === "dark";
+  const prefersReduced = useReducedMotion();
+
   return (
-    <div
+    <motion.div
+      initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={MOTION_CONFIG.viewport}
+      transition={{ duration: MOTION_CONFIG.duration.base, ease: MOTION_CONFIG.ease }}
       className={cn(
         "max-w-2xl",
         align === "center" ? "mx-auto text-center" : "text-left",
@@ -35,7 +44,7 @@ export function SectionHeading({
       <h2
         id={id}
         className={cn(
-          "font-serif text-[2.25rem] leading-[1.1] md:text-5xl",
+          "font-serif text-[2.25rem] font-bold tracking-tight leading-[1.06] md:text-5xl",
           dark ? "text-cream" : "text-forest"
         )}
       >
@@ -51,6 +60,6 @@ export function SectionHeading({
           {description}
         </p>
       )}
-    </div>
+    </motion.div>
   );
 }

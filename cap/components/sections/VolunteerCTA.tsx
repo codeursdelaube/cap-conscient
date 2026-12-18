@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { AnimatedText } from "@/components/ui/AnimatedText";
 
 const steps = [
   { n: "01", title: "Contactez-nous", text: "Un message ou un appel suffit." },
@@ -25,8 +26,11 @@ export function VolunteerCTA() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="eyebrow eyebrow-dark mb-4">Bénévolat</p>
-            <h2 id="volunteer-title" className="font-serif text-[2.25rem] leading-[1.1] text-cream md:text-6xl">
-              Donnez de votre temps, <span className="italic text-gold-light">recevez du sens.</span>
+            <h2 id="volunteer-title" className="font-serif text-[2.25rem] font-bold tracking-tight leading-[1.08] text-cream md:text-6xl">
+              <AnimatedText text="Donnez de votre temps," />{" "}
+              <span className="text-gold-light">
+                <AnimatedText text="recevez du sens." delay={0.18} />
+              </span>
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/90">
               Étudiants, professionnels, retraités : chaque compétence compte. Rejoignez les bénévoles qui

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, User } from "lucide-react";
 import { testimonials } from "@/data/testimonials";
 import { MOTION_CONFIG } from "@/lib/motion";
+import { AnimatedText } from "@/components/ui/AnimatedText";
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
@@ -30,13 +31,13 @@ export function Testimonials() {
           </p>
           <h2
             id="testimonials-title"
-            className="font-serif text-4xl md:text-5xl text-[#06241A] leading-tight"
+            className="font-serif text-4xl font-bold tracking-tight md:text-5xl text-[#06241A] leading-tight"
           >
-            Ce qu&apos;ils disent de nous
+            <AnimatedText text="Ce qu'ils disent de nous" />
           </h2>
         </div>
 
-        <div className="relative bg-white rounded-2xl p-8 md:p-12 border border-[#06241A]/10 shadow-sm">
+        <div className="relative bg-white rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-2xl rounded-bl-2xl p-8 md:p-12 border border-[#06241A]/10 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div className="flex gap-1" aria-label="Note 5 sur 5">
               {Array.from({ length: 5 }).map((_, s) => (
@@ -76,7 +77,7 @@ export function Testimonials() {
                 ease: MOTION_CONFIG.ease,
               }}
             >
-              <blockquote className="text-[#4A3223] font-serif italic text-xl md:text-2xl leading-relaxed mb-8">
+              <blockquote className="text-[#4A3223] font-serif text-xl md:text-2xl font-medium leading-relaxed mb-8">
                 «&thinsp;{current.quote}&thinsp;»
               </blockquote>
 

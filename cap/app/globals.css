@@ -29,8 +29,9 @@
   --color-cream: var(--cream);
   --color-cream-soft: var(--cream-soft);
   --color-cream-muted: var(--cream-muted);
-  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-serif: var(--font-playfair), system-ui, sans-serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-condensed: var(--font-condensed), system-ui, sans-serif;
 }
 
 *, *::before, *::after {

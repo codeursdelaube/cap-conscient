@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, MapPin, Phone, Scale, Sprout, UsersRound } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { pillars } from "@/data/pillars";
+import { AnimatedText } from "@/components/ui/AnimatedText";
 
 const values = [
   { icon: Scale, title: "Indépendante", text: "Laïque, apolitique, à but non lucratif." },
@@ -50,7 +51,7 @@ export function About() {
             whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 2.5rem)" }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 1.2, ease }}
-            className="relative aspect-[4/5] w-[82%] overflow-hidden rounded-[2.5rem] bg-forest"
+            className="relative aspect-[4/5] w-[82%] overflow-hidden rounded-tl-[4.5rem] rounded-br-[4.5rem] rounded-tr-2xl rounded-bl-2xl bg-forest"
           >
             <Image
               src="/education.jpg"
@@ -72,7 +73,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 1.1, delay: 0.2, ease }}
-            className="absolute -bottom-10 right-0 aspect-[4/5] w-[46%] overflow-hidden rounded-[2rem] bg-forest ring-[6px] ring-cream-soft shadow-2xl shadow-forest/25"
+            className="absolute -bottom-10 right-0 aspect-[4/5] w-[46%] overflow-hidden rounded-tr-[3rem] rounded-bl-[3rem] rounded-tl-2xl rounded-br-2xl bg-forest ring-[6px] ring-cream-soft shadow-2xl shadow-forest/25"
           >
             <Image
               src="/enfance.jpg"
@@ -122,8 +123,11 @@ export function About() {
           className="lg:col-span-6 lg:pl-6"
         >
           <p className="eyebrow mb-5">Qui sommes-nous</p>
-          <h2 id="about-title" className="font-serif text-[2.5rem] leading-[1.02] text-forest md:text-6xl">
-            Vous êtes l&apos;espoir <span className="italic text-terre-light">des autres.</span>
+          <h2 id="about-title" className="font-serif text-[2.5rem] font-bold tracking-tight leading-[1.03] text-forest md:text-6xl">
+            <AnimatedText text="Là où les besoins" />{" "}
+            <span className="text-terre-light">
+              <AnimatedText text="rencontrent le potentiel." delay={0.18} />
+            </span>
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-terre">
             <strong className="font-semibold text-forest">CAP CONSCIENT</strong> croit que le vrai

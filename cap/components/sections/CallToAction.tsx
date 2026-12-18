@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight, HandHeart, Sprout, Users } from "lucide-react";
+import { AnimatedText } from "@/components/ui/AnimatedText";
 
 const doors = [
   {
@@ -48,8 +49,11 @@ export function CallToAction() {
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="eyebrow eyebrow-dark mb-4">Agir ensemble</p>
-            <h2 id="cta-title" className="font-serif text-[2.25rem] leading-[1.1] text-cream md:text-6xl">
-              Votre soutien <span className="italic text-gold-light">change tout.</span>
+            <h2 id="cta-title" className="font-serif text-[2.25rem] font-bold tracking-tight leading-[1.08] text-cream md:text-6xl">
+              <AnimatedText text="Votre soutien" />{" "}
+              <span className="text-gold-light">
+                <AnimatedText text="change tout." delay={0.14} />
+              </span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-cream-muted">
               Chaque adhésion, chaque heure de bénévolat, chaque don contribue à transformer durablement des vies.
