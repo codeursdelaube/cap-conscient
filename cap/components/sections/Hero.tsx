@@ -51,14 +51,6 @@ export function Hero() {
               animate={splashDone ? "show" : "hidden"}
               className="lg:col-span-8"
             >
-              <motion.p
-                variants={item}
-                className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-forest/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light backdrop-blur-md"
-              >
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
-                Association humanitaire pour l&apos;éveil · Lomé
-              </motion.p>
-
               <h1
                 id="hero-title"
                 className="font-serif text-[2.6rem] font-bold tracking-tight leading-[1.01] text-cream sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
