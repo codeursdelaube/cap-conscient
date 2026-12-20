@@ -23,10 +23,10 @@ export const team: TeamMember[] = [
   {
     name: "KUAOVI Ohini",
     role: "Chargé de l'Organisation",
-    image: "/membres/charge-organisation.jpeg",
+    image: "/membres/Corg.png",
   },
   {
-    name: "TAKPA Komitse",
+    name: "Michel TAKPAH",
     role: "Chargé de Communication",
     image: "/membres/chargedecom.png",
   },

@@ -92,14 +92,14 @@ export async function POST(request: NextRequest) {
       type === "Adhésion" ? "adhesion_submit" : "benevolat_submit";
     if (!token) {
       return NextResponse.json(
-        { error: "Jeton reCAPTCHA v3 manquant." },
+        { error: "Veuillez valider le reCAPTCHA avant d'envoyer le formulaire." },
         { status: 400 }
       );
     }
     const valid = await verifyRecaptchaV3(token, recaptchaSecret, expectedAction);
     if (!valid) {
       return NextResponse.json(
-        { error: "La vérification reCAPTCHA v3 a échoué. Veuillez réessayer." },
+        { error: "La vérification reCAPTCHA a échoué. Veuillez réessayer." },
         { status: 400 }
       );
     }

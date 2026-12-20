@@ -14,9 +14,9 @@ export const siteConfig = {
     "Lomé, Préfecture du Golfe, Commune du Golfe 7, Quartier Adidogomé Apédokoé, non loin d'EBOMAF",
   whatsapp: "https://wa.me/22899011901",
   social: {
+    tiktok: "#",
+    youtube: "#",
     facebook: "#",
-    instagram: "#",
-    twitter: "#",
     linkedin: "#",
   },
   navLinks: [

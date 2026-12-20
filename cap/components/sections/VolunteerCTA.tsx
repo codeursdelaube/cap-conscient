@@ -20,10 +20,10 @@ export function VolunteerCTA() {
 
         <div className="container-site grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:items-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="eyebrow eyebrow-dark mb-4">Bénévolat</p>
             <h2 id="volunteer-title" className="font-serif text-[2.25rem] font-bold tracking-tight leading-[1.08] text-cream md:text-6xl">

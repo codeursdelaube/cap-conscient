@@ -29,7 +29,13 @@ export function AnimatedText({
   }
 
   return (
-    <span className={className}>
+    <motion.span
+      className={className}
+      initial="hidden"
+      animate={immediate ? (ready ? "show" : "hidden") : undefined}
+      whileInView={immediate ? undefined : "show"}
+      viewport={immediate ? undefined : { once: true, amount: 0.05 }}
+    >
       {words.map((word, i) => (
         <span
           key={`${word}-${i}`}
@@ -37,20 +43,17 @@ export function AnimatedText({
         >
           <motion.span
             className="inline-block"
-            initial={{ y: "110%", opacity: 0 }}
-            animate={
-              immediate
-                ? ready
-                  ? { y: "0%", opacity: 1 }
-                  : { y: "110%", opacity: 0 }
-                : undefined
-            }
-            whileInView={immediate ? undefined : { y: "0%", opacity: 1 }}
-            viewport={immediate ? undefined : MOTION_CONFIG.viewport}
-            transition={{
-              duration: 0.65,
-              delay: delay + i * stagger,
-              ease: MOTION_CONFIG.ease,
+            variants={{
+              hidden: { y: "100%", opacity: 0 },
+              show: {
+                y: "0%",
+                opacity: 1,
+                transition: {
+                  duration: 0.65,
+                  delay: delay + i * stagger,
+                  ease: MOTION_CONFIG.ease,
+                },
+              },
             }}
           >
             {word}
@@ -58,6 +61,6 @@ export function AnimatedText({
           {i < words.length - 1 ? "\u00A0" : ""}
         </span>
       ))}
-    </span>
+    </motion.span>
   );
 }
