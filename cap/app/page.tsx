@@ -8,6 +8,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Events } from "@/components/sections/Events";
 import { TeamSection } from "@/components/sections/TeamSection";
+import { PresidentMessage } from "@/components/sections/PresidentMessage";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { CallToAction } from "@/components/sections/CallToAction";
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       <Testimonials />
       <Events />
       <TeamSection />
+      <PresidentMessage />
       <NewsSection />
       <CallToAction />
     </>

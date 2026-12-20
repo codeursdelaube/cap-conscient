@@ -24,6 +24,7 @@ export const siteConfig = {
     { label: "À propos", href: "/a-propos" },
     { label: "Nos actions", href: "/actions" },
     { label: "Équipe", href: "/equipe" },
+    { label: "Mot du président", href: "/#mot-du-president" },
     { label: "Galerie", href: "/galerie" },
     { label: "Agir", href: "/agir" },
     { label: "Contact", href: "/contact" },
