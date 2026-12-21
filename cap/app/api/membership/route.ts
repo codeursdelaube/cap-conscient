@@ -49,7 +49,25 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, id: registration.id });
   } catch (error) {
     const code = error && typeof error === "object" && "code" in error ? error.code : "unknown";
-    console.error("[membership] Failed to save registration", { code });
+    const name = error instanceof Error ? error.name : "UnknownError";
+    const rawMessage = error instanceof Error ? error.message : String(error);
+    const message = rawMessage
+      .replace(/postgres(?:ql)?:\/\/[^\s@]+@/gi, "postgresql://[credentials-redacted]@")
+      .slice(0, 500);
+    const meta = error && typeof error === "object" && "meta" in error
+      ? (error as { meta?: unknown }).meta
+      : undefined;
+    const safeMeta = meta && typeof meta === "object"
+      ? Object.fromEntries(
+          Object.entries(meta).filter(([key]) =>
+            ["code", "message", "cause", "modelName", "driverAdapterError"].includes(key)
+          )
+        )
+      : meta;
+    const metaMessage = JSON.stringify(safeMeta ?? null)
+      .replace(/postgres(?:ql)?:\/\/[^\s@]+@/gi, "postgresql://[credentials-redacted]@")
+      .slice(0, 700);
+    console.error("[membership] Failed to save registration", { code, name, message, meta: metaMessage });
     return NextResponse.json(
       { error: "Votre inscription n'a pas pu être enregistrée. Réessayez dans quelques instants." },
       { status: 503 }
