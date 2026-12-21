@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans, Barlow_Condensed } from "next/f
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { SplashProvider } from "@/components/providers/SplashProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
@@ -118,7 +119,7 @@ const jsonLd = {
   description:
     "Association humanitaire laïque, apolitique et à but non lucratif basée à Lomé (Togo), engagée dans l'éducation, la formation professionnelle, la santé primaire, l'enfance, le leadership, l'environnement et l'autonomisation.",
   telephone: "+22899011901",
-  email: "contact@capconscient.org",
+  email: "capconscient@gmail.com",
   address: {
     "@type": "PostalAddress",
     streetAddress:
@@ -148,6 +149,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {children}
               </main>
               <Footer />
+              <div className="h-20 md:hidden" aria-hidden="true" />
+              <MobileBottomNav />
               <ScrollToTop />
             </SmoothScroll>
           </SplashProvider>

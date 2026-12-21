@@ -38,7 +38,7 @@ function RotatingBadge() {
 
 export function About() {
   return (
-    <section aria-labelledby="about-title" className="relative pb-20 pt-6 md:pb-32">
+    <section id="qui-sommes-nous" aria-labelledby="about-title" className="relative pb-20 pt-6 md:pb-32 scroll-mt-24">
       <div className="container-site grid items-center gap-16 lg:grid-cols-12 lg:gap-14">
         {/* ——— Composition visuelle ——— */}
         <div className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">

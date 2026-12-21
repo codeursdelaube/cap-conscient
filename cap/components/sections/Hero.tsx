@@ -1,7 +1,8 @@
 "use client";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, type Variants } from "motion/react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { useSplash } from "@/components/providers/SplashProvider";
 import { events, formatEventDate } from "@/data/events";
@@ -18,7 +19,17 @@ const item: Variants = {
 
 export function Hero() {
   const { splashDone } = useSplash();
-  const nextEvent = events[0];
+  const [eventIndex, setEventIndex] = useState(0);
+
+  useEffect(() => {
+    if (events.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setEventIndex((prev) => (prev + 1) % events.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentEvent = events[eventIndex];
 
   return (
     <section aria-labelledby="hero-title" className="relative p-2 md:p-3">
@@ -74,39 +85,72 @@ export function Hero() {
                 <Link href="/actions" className="btn btn-gold">
                   Découvrir nos actions <ArrowRight size={18} aria-hidden="true" />
                 </Link>
-                <Link href="/agir" className="btn btn-outline-light">
+                <Link href="/benevolat" className="btn btn-outline-light">
                   Agir avec nous
                 </Link>
               </motion.div>
             </motion.div>
 
-            {/* Carte géométrique : prochain événement */}
-            {nextEvent && (
+            {/* Carte géométrique avec auto-swipe toutes les 7 secondes : prochain rendez-vous */}
+            {currentEvent && (
               <motion.aside
-                aria-label="Prochain événement"
+                aria-label="Prochains rendez-vous"
                 initial={{ opacity: 0, y: 40 }}
                 animate={splashDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
                 transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="hidden lg:col-span-4 lg:block"
               >
-                <div className="rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-2xl rounded-bl-2xl border border-gold/25 bg-forest/65 p-7 backdrop-blur-xl shadow-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-                    Prochain rendez-vous
-                  </p>
-                  <p className="mt-3 font-serif text-2xl font-bold leading-snug text-cream">{nextEvent.title}</p>
-                  <ul className="mt-4 space-y-2 text-sm text-cream-muted">
-                    <li className="flex items-center gap-2">
-                      <CalendarDays size={16} aria-hidden="true" className="text-gold" />
-                      {formatEventDate(nextEvent.date)}
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <MapPin size={16} aria-hidden="true" className="text-gold" />
-                      {nextEvent.location}
-                    </li>
-                  </ul>
-                  <Link href="/agir" className="link-arrow mt-5 text-sm text-cream">
-                    Participer <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
+                <div className="overflow-hidden rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-2xl rounded-bl-2xl border border-gold/25 bg-forest/65 p-7 backdrop-blur-xl shadow-2xl">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
+                      Prochain rendez-vous
+                    </p>
+                    {events.length > 1 && (
+                      <div className="flex items-center gap-1.5" aria-label="Changer de rendez-vous">
+                        {events.map((ev, i) => (
+                          <button
+                            key={ev.id}
+                            type="button"
+                            onClick={() => setEventIndex(i)}
+                            aria-label={`Voir ${ev.title}`}
+                            aria-current={i === eventIndex ? "true" : undefined}
+                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                              i === eventIndex ? "w-5 bg-gold" : "w-1.5 bg-cream/35 hover:bg-cream/65"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="relative mt-3 min-h-[11.5rem] overflow-hidden">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={currentEvent.id}
+                        initial={{ opacity: 0, x: 36 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -36 }}
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <p className="font-serif text-2xl font-bold leading-snug text-cream">
+                          {currentEvent.title}
+                        </p>
+                        <ul className="mt-4 space-y-2 text-sm text-cream-muted">
+                          <li className="flex items-center gap-2">
+                            <CalendarDays size={16} aria-hidden="true" className="text-gold shrink-0" />
+                            {formatEventDate(currentEvent.date)}
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <MapPin size={16} aria-hidden="true" className="text-gold shrink-0" />
+                            {currentEvent.location}
+                          </li>
+                        </ul>
+                        <Link href="/benevolat" className="link-arrow mt-5 text-sm text-cream">
+                          Participer <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
                 </div>
               </motion.aside>
             )}

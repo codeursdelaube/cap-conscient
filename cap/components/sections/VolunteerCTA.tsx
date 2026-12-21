@@ -13,7 +13,7 @@ const steps = [
 
 export function VolunteerCTA() {
   return (
-    <section aria-labelledby="volunteer-title" className="px-2 md:px-3">
+    <section id="benevolat" aria-labelledby="volunteer-title" className="px-2 md:px-3 scroll-mt-24">
       <div className="relative isolate overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem]">
         <Image src="/im1.png" alt="" fill sizes="100vw" className="-z-10 object-cover" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-forest via-forest/85 to-forest/40" />
@@ -36,7 +36,7 @@ export function VolunteerCTA() {
               Étudiants, professionnels, retraités : chaque compétence compte. Rejoignez les bénévoles qui
               font vivre nos actions à Lomé et au-delà.
             </p>
-            <Link href="/agir" className="btn btn-gold mt-9">
+            <Link href="/benevolat" className="btn btn-gold mt-9">
               Devenir bénévole <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </motion.div>

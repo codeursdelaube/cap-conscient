@@ -32,13 +32,13 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     id: "g-05",
-    src: "/leadership.jpg",
+    src: "/leadership.png",
     alt: "Atelier de leadership et développement personnel",
     category: "evenements",
   },
   {
     id: "g-06",
-    src: "/autonomisation.jpg",
+    src: "/autonomisation.png",
     alt: "Autonomisation et entrepreneuriat communautaire",
     category: "evenements",
   },

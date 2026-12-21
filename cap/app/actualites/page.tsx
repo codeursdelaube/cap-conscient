@@ -22,7 +22,7 @@ const articles = [
     excerpt: "Notre équipe de santé communautaire a conduit une campagne de prévention dans 5 quartiers de Lomé, touchant plus de 500 enfants.",
   },
   {
-    image: "/autonomisation.jpg",
+    image: "/autonomisation.png",
     category: "Autonomisation",
     date: "18 Oct. 2026",
     title: "Formation en entrepreneuriat : 20 femmes créent leur coopérative",

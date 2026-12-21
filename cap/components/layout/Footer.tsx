@@ -36,11 +36,14 @@ export function Footer() {
     () => 2026
   );
 
-  const socials = Object.entries(siteConfig.social).filter(([key, url]) => Boolean(url && socialIcons[key]));
+  const socials = Object.entries(siteConfig.social).filter(
+    ([key, url]) => Boolean(url && url !== "#" && socialIcons[key])
+  );
   const tel = siteConfig.phone.replace(/[^\d+]/g, "");
 
   return (
-    <footer className="grain relative overflow-hidden bg-forest text-cream-muted">
+    <div className="px-2 pb-2 pt-2 md:px-3 md:pb-3 md:pt-3">
+      <footer className="grain relative overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] bg-forest text-cream-muted">
       <div aria-hidden="true" className="absolute -top-40 left-1/2 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
 
       <div className="container-site relative pt-20 pb-10">
@@ -74,7 +77,7 @@ export function Footer() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/agir#don" className="btn btn-gold">
+            <Link href="/faire-un-don" className="btn btn-gold">
               Faire un don
             </Link>
             <a
@@ -178,6 +181,7 @@ export function Footer() {
           </Link>
         </div>
       </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

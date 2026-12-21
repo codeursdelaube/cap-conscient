@@ -10,19 +10,22 @@ const doors = [
     title: "Adhérer",
     text: "Devenez membre et participez aux décisions et aux projets de l'association.",
     cta: "Devenir membre",
+    href: "/adhesion",
   },
   {
     icon: HandHeart,
     title: "Être bénévole",
     text: "Offrez vos compétences et votre temps aux communautés sur le terrain.",
     cta: "Proposer mon aide",
+    href: "/benevolat",
+    highlight: true,
   },
   {
     icon: Sprout,
     title: "Soutenir",
     text: "Un don, même modeste, finance des actions concrètes et durables.",
     cta: "Faire un don",
-    highlight: true,
+    href: "/faire-un-don",
   },
 ];
 
@@ -39,7 +42,7 @@ function Lotus() {
 
 export function CallToAction() {
   return (
-    <section aria-labelledby="cta-title" className="px-2 pb-2 md:px-3 md:pb-3">
+    <section id="agir-ensemble" aria-labelledby="cta-title" className="px-2 pb-2 md:px-3 md:pb-3 scroll-mt-24">
       <div className="grain relative isolate overflow-hidden rounded-[1.75rem] bg-forest py-20 md:rounded-[2.5rem] md:py-28">
         <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-[30rem] w-[30rem] text-gold/10">
           <Lotus />
@@ -70,7 +73,7 @@ export function CallToAction() {
                 transition={{ duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link
-                  href="/agir"
+                  href={d.href}
                   className={
                     d.highlight
                       ? "group flex h-full flex-col rounded-3xl bg-gold p-7 text-forest transition-transform hover:-translate-y-1"
@@ -86,7 +89,7 @@ export function CallToAction() {
                   >
                     <d.icon size={22} aria-hidden="true" />
                   </span>
-                  <h3 className="mt-6 font-serif text-2xl">{d.title}</h3>
+                  <h3 className="mt-6 font-serif text-2xl font-bold">{d.title}</h3>
                   <p className={d.highlight ? "mt-2 text-forest/80" : "mt-2 text-cream-muted"}>{d.text}</p>
                   <span className="mt-8 inline-flex items-center gap-1.5 font-semibold">
                     {d.cta}

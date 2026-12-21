@@ -13,7 +13,7 @@ export default function ActionsPage() {
       {/* Hero */}
       <section className="relative min-h-[50vh] flex items-end pb-16 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/leadership.jpg" alt="Nos Actions" fill sizes="100vw" className="object-cover object-center" priority />
+          <Image src="/leadership.png" alt="Nos Actions" fill sizes="100vw" className="object-cover object-center" priority />
           <div className="absolute inset-0 bg-gradient-to-r from-[#06241A]/95 to-[#06241A]/60" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 w-full pt-36">

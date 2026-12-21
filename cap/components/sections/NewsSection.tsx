@@ -23,7 +23,7 @@ const articles = [
     excerpt: "Notre équipe de santé communautaire est intervenue dans 5 quartiers de Lomé.",
   },
   {
-    image: "/autonomisation.jpg",
+    image: "/autonomisation.png",
     category: "Autonomisation",
     date: "2026-10-18",
     dateLabel: "18 oct. 2026",
@@ -34,7 +34,7 @@ const articles = [
 
 export function NewsSection() {
   return (
-    <section aria-labelledby="news-title" className="py-20 md:py-32">
+    <section id="actualites" aria-labelledby="news-title" className="py-20 md:py-32 scroll-mt-24">
       <div className="container-site">
         <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
           <SectionHeading

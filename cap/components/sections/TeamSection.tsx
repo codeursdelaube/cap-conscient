@@ -12,7 +12,7 @@ export function TeamSection() {
   const featured = team.slice(0, 4);
 
   return (
-    <section aria-labelledby="team-title" className="bg-[#F5EEDC] py-20 md:py-24 overflow-hidden">
+    <section id="equipe" aria-labelledby="team-title" className="bg-[#F5EEDC] py-20 md:py-24 overflow-hidden scroll-mt-24">
       <div className="container-site">
         <div className="mb-14 text-center">
           <p className="eyebrow justify-center mb-4">Notre équipe</p>

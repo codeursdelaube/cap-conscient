@@ -7,17 +7,17 @@ import { pillars } from "@/data/pillars";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
-// Ordre affiché sur la page d'accueil : Leadership & Développement Personnel en avant + 3 autres domaines (4 au total)
-const FEATURED_IDS = ["leadership", "education", "formation", "sante"];
+// Leadership & Développement Personnel en grand + 4 autres domaines pour remplir la grille sans vide
+const FEATURED_IDS = ["leadership", "education", "formation", "sante", "enfance"];
 const featuredPillars = FEATURED_IDS.map((id) => pillars.find((p) => p.id === id)).filter(
   (p): p is NonNullable<typeof p> => Boolean(p)
 );
 
 export function Pillars() {
   return (
-    <section aria-labelledby="pillars-title" className="py-20 md:py-32">
+    <section id="domaines" aria-labelledby="pillars-title" className="pt-16 pb-10 md:pt-24 md:pb-12 scroll-mt-24">
       <div className="container-site">
-        <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             id="pillars-title"
             align="left"
@@ -41,10 +41,10 @@ export function Pillars() {
             return (
               <motion.li
                 key={pillar.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.75, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(big && "md:col-span-2 md:row-span-2")}
               >
                 <Link
@@ -83,21 +83,21 @@ export function Pillars() {
             );
           })}
 
-          {/* Carte d'appel */}
+          {/* Carte d'appel pleine largeur sous la grille (zéro espace vide) */}
           <motion.li
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-2"
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-2 lg:col-span-4"
           >
-            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gold p-7">
+            <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-[1.75rem] bg-gold p-7 md:flex-row md:items-center md:p-9">
               <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-forest/10" />
-              <p className="relative max-w-sm font-serif text-2xl font-bold leading-snug text-forest md:text-3xl">
+              <p className="relative max-w-lg font-serif text-2xl font-bold leading-snug text-forest md:text-3xl">
                 Un projet vous parle ? Donnez-lui de l&apos;élan.
               </p>
               <div className="relative flex flex-wrap gap-3">
-                <Link href="/agir#don" className="btn btn-forest">
+                <Link href="/faire-un-don" className="btn btn-forest">
                   Soutenir un projet
                 </Link>
                 <Link href="/actions" className="btn border-[1.5px] border-forest/30 text-forest hover:border-forest">

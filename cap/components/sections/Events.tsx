@@ -9,7 +9,7 @@ export function Events() {
   if (!events || events.length === 0) return null;
 
   return (
-    <section aria-labelledby="events-title" className="px-2 md:px-3">
+    <section id="agenda" aria-labelledby="events-title" className="px-2 md:px-3 scroll-mt-24">
       <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-gold py-20 md:rounded-[2.5rem] md:py-28">
         <div
           aria-hidden="true"

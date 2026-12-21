@@ -20,6 +20,20 @@ export interface Pillar {
 
 export const pillars: Pillar[] = [
   {
+    id: "leadership",
+    title: "Leadership & Développement Personnel",
+    description:
+      "Connaissance de soi, éveil du potentiel individuel, prise de responsabilité et engagement citoyen.",
+    icon: Sparkles,
+    image: "/leadership.png",
+    actions: [
+      "Ateliers de connaissance de soi et développement personnel",
+      "Formations au leadership communautaire et citoyen",
+      "Programmes de mentorat pour les jeunes",
+      "Conférences et cercles d'éveil du potentiel",
+    ],
+  },
+  {
     id: "education",
     title: "Éducation & Alphabétisation",
     description:
@@ -48,20 +62,6 @@ export const pillars: Pillar[] = [
     ],
   },
   {
-    id: "enfance",
-    title: "Promotion de l'Enfance",
-    description:
-      "Protection des droits de l'enfant, épanouissement éducatif, ludique et accompagnement des familles.",
-    icon: Baby,
-    image: "/enfance.jpg",
-    actions: [
-      "Promotion et défense des droits de l'enfant",
-      "Activités éducatives, culturelles et ludiques",
-      "Accompagnement des enfants vulnérables",
-      "Camps et ateliers d'épanouissement",
-    ],
-  },
-  {
     id: "sante",
     title: "Santé Primaire",
     description:
@@ -76,17 +76,17 @@ export const pillars: Pillar[] = [
     ],
   },
   {
-    id: "leadership",
-    title: "Leadership & Développement Personnel",
+    id: "enfance",
+    title: "Promotion de l'Enfance",
     description:
-      "Connaissance de soi, éveil du potentiel individuel, prise de responsabilité et engagement citoyen.",
-    icon: Sparkles,
-    image: "/leadership.jpg",
+      "Protection des droits de l'enfant, épanouissement éducatif, ludique et accompagnement des familles.",
+    icon: Baby,
+    image: "/enfance.jpg",
     actions: [
-      "Ateliers de connaissance de soi et développement personnel",
-      "Formations au leadership communautaire et citoyen",
-      "Programmes de mentorat pour les jeunes",
-      "Conférences et cercles d'éveil du potentiel",
+      "Promotion et défense des droits de l'enfant",
+      "Activités éducatives, culturelles et ludiques",
+      "Accompagnement des enfants vulnérables",
+      "Camps et ateliers d'épanouissement",
     ],
   },
   {
@@ -109,7 +109,7 @@ export const pillars: Pillar[] = [
     description:
       "Entrepreneuriat communautaire, activités génératrices de revenus, coopératives et groupements solidaires.",
     icon: Rocket,
-    image: "/autonomisation.jpg",
+    image: "/autonomisation.png",
     actions: [
       "Formation à l'entrepreneuriat et gestion de projet",
       "Appui aux activités génératrices de revenus",

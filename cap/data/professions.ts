@@ -1,0 +1,17 @@
+export const STANDARD_PROFESSIONS = [
+  "Étudiant(e)",
+  "Développeur / Informatique",
+  "Enseignant(e) / Formateur",
+  "Médecin / Infirmier / Santé",
+  "Agriculteur / Éleveur",
+  "Artisan / Commerçant(e)",
+  "Fonctionnaire / Administration",
+  "Entrepreneur / Chef d'entreprise",
+  "Ingénieur / Technicien(ne)",
+  "Juriste / Comptable / Finance",
+  "Communication / Médias / Marketing",
+  "Travailleur social / Humanitaire",
+  "Retraité(e)",
+  "En recherche d'emploi",
+  "Autre",
+] as const;

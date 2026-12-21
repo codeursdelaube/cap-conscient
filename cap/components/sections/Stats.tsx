@@ -66,7 +66,7 @@ export function Stats() {
   }, []);
 
   return (
-    <section ref={sectionRef} aria-labelledby="stats-title" className="px-2 md:px-3">
+    <section id="impact" ref={sectionRef} aria-labelledby="stats-title" className="px-2 md:px-3 scroll-mt-24">
       <div className="grain relative isolate overflow-hidden rounded-[2rem] bg-forest py-16 md:rounded-[3rem] md:py-24">
         <div aria-hidden="true" className="absolute -top-32 left-1/2 -z-10 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-gold/15 blur-3xl" />
         <div className="container-site">

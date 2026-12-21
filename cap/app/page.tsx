@@ -4,7 +4,6 @@ import { About } from "@/components/sections/About";
 import { Stats } from "@/components/sections/Stats";
 import { Pillars } from "@/components/sections/Pillars";
 import { VolunteerCTA } from "@/components/sections/VolunteerCTA";
-import { Events } from "@/components/sections/Events";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { CallToAction } from "@/components/sections/CallToAction";
@@ -18,7 +17,6 @@ export default function HomePage() {
       <Stats />
       <Pillars />
       <VolunteerCTA />
-      <Events />
       <TeamSection />
       <NewsSection />
       <CallToAction />
