@@ -30,15 +30,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   if (!(await isAdmin())) redirect("/publish");
 
   const prisma = getPrisma();
-  let announcements: Announcement[];
-  let articles: NewsArticle[];
+  let announcements: Announcement[] = [];
+  let articles: NewsArticle[] = [];
+  let contentUnavailable = false;
   try {
     [announcements, articles] = await Promise.all([
       prisma.announcement.findMany({ orderBy: { eventDate: "asc" }, take: 100 }),
       prisma.newsArticle.findMany({ orderBy: { publishedAt: "desc" }, take: 100 }),
     ]);
-  } catch {
-    redirect("/publish/gestion?erreur=publication");
+  } catch (error) {
+    contentUnavailable = true;
+    const code = error && typeof error === "object" && "code" in error ? error.code : "unknown";
+    console.error("[publish] Failed to load announcements and news", { code });
   }
 
   return (
@@ -54,6 +57,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </header>
         {ok && <p className="mt-6 rounded-xl bg-emerald-50 p-4 text-sm font-medium text-emerald-900">Publication mise à jour.</p>}
         {erreur && <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800">{errorMessages[erreur] ?? "Une erreur est survenue. Vérifiez les informations puis réessayez."}</p>}
+        {contentUnavailable && <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800">Impossible de charger les annonces et actualités. Vérifie DATABASE_URL sur Vercel et les migrations Supabase.</p>}
 
         <section className="mt-10 grid gap-8 xl:grid-cols-2">
           <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
