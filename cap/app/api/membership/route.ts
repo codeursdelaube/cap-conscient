@@ -14,6 +14,23 @@ interface RegistrationPayload {
   website?: string;
 }
 
+function summarizeDatabaseError(error: unknown, depth = 0): unknown {
+  if (depth > 3 || !error || typeof error !== "object") return undefined;
+  const details = error as { name?: unknown; message?: unknown; code?: unknown; cause?: unknown; errors?: unknown };
+  const message = typeof details.message === "string"
+    ? details.message.replace(/postgres(?:ql)?:\/\/[^\s@]+@/gi, "postgresql://[credentials-redacted]@").slice(0, 300)
+    : undefined;
+  return {
+    name: typeof details.name === "string" ? details.name : undefined,
+    code: typeof details.code === "string" ? details.code : undefined,
+    message,
+    cause: summarizeDatabaseError(details.cause, depth + 1),
+    errors: Array.isArray(details.errors)
+      ? details.errors.slice(0, 3).map((item) => summarizeDatabaseError(item, depth + 1))
+      : undefined,
+  };
+}
+
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as RegistrationPayload | null;
   if (!body) return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
@@ -50,10 +67,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     const code = error && typeof error === "object" && "code" in error ? error.code : "unknown";
     const name = error instanceof Error ? error.name : "UnknownError";
-    const rawMessage = error instanceof Error ? error.message : String(error);
-    const message = rawMessage
-      .replace(/postgres(?:ql)?:\/\/[^\s@]+@/gi, "postgresql://[credentials-redacted]@")
-      .slice(0, 500);
+    const summary = summarizeDatabaseError(error);
     const meta = error && typeof error === "object" && "meta" in error
       ? (error as { meta?: unknown }).meta
       : undefined;
@@ -64,10 +78,7 @@ export async function POST(request: NextRequest) {
           )
         )
       : meta;
-    const metaMessage = JSON.stringify(safeMeta ?? null)
-      .replace(/postgres(?:ql)?:\/\/[^\s@]+@/gi, "postgresql://[credentials-redacted]@")
-      .slice(0, 700);
-    console.error("[membership] Failed to save registration", { code, name, message, meta: metaMessage });
+    console.error("[membership] Failed to save registration", { code, name, error: summary, meta: safeMeta });
     return NextResponse.json(
       { error: "Votre inscription n'a pas pu être enregistrée. Réessayez dans quelques instants." },
       { status: 503 }
