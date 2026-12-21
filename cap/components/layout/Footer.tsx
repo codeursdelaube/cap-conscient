@@ -44,39 +44,48 @@ export function Footer() {
       <div aria-hidden="true" className="absolute -top-40 left-1/2 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
 
       <div className="container-site relative pt-20 pb-10">
-        {/* Bandeau d'appel */}
-        <div className="flex flex-col gap-8 border-b border-cream/10 pb-14 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-xl font-serif text-3xl leading-tight text-cream md:text-5xl">
-            Éveiller le potentiel, <span className="italic text-gold-light">ensemble.</span>
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/agir" className="btn btn-gold">Faire un don</Link>
-            <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light animate-[pulse_3s_ease-in-out_infinite]">
+        {/* Vision, Mission & Valeurs — mis en avant avec caractères agrandis */}
+        <div className="border-b border-cream/15 pb-14">
+          <div className="grid gap-10 md:grid-cols-3 md:gap-12">
+            <div>
+              <h2 className="font-serif text-xl font-bold uppercase tracking-[0.14em] text-gold md:text-2xl">
+                Notre vision
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-cream/90 md:text-lg">
+                Bâtir des communautés autonomes et solidaires où chaque enfant, jeune et femme révèle son potentiel et devient acteur de son propre développement.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-serif text-xl font-bold uppercase tracking-[0.14em] text-gold md:text-2xl">
+                Notre mission
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-cream/90 md:text-lg">
+                Promouvoir le développement communautaire à la base à travers l&apos;éducation, la santé primaire, le leadership, l&apos;environnement et l&apos;autonomisation.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-serif text-xl font-bold uppercase tracking-[0.14em] text-gold md:text-2xl">
+                Nos valeurs
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-cream/90 md:text-lg">
+                Laïcité, apolitisme, transparence, solidarité de proximité et respect de la dignité humaine au service d&apos;un impact durable.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/agir#don" className="btn btn-gold">
+              Faire un don
+            </Link>
+            <a
+              href={siteConfig.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline-light animate-[pulse_3s_ease-in-out_infinite]"
+            >
               <MessageCircle size={18} aria-hidden="true" /> WhatsApp
               <span className="sr-only"> (nouvel onglet)</span>
             </a>
-          </div>
-        </div>
-
-        {/* Vision, Mission & Valeurs */}
-        <div className="grid gap-8 border-b border-cream/10 py-10 md:grid-cols-3">
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Notre vision</h2>
-            <p className="mt-3 text-sm leading-relaxed text-cream-muted">
-              Bâtir des communautés autonomes et solidaires où chaque enfant, jeune et femme révèle son potentiel et devient acteur de son propre développement.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Notre mission</h2>
-            <p className="mt-3 text-sm leading-relaxed text-cream-muted">
-              Promouvoir le développement communautaire à la base à travers l&apos;éducation, la santé primaire, le leadership, l&apos;environnement et l&apos;autonomisation.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Nos valeurs</h2>
-            <p className="mt-3 text-sm leading-relaxed text-cream-muted">
-              Laïcité, apolitisme, transparence, solidarité de proximité et respect de la dignité humaine au service d&apos;un impact durable.
-            </p>
           </div>
         </div>
 
@@ -120,9 +129,11 @@ export function Footer() {
           <nav aria-labelledby="footer-nav" className="lg:col-span-2">
             <h2 id="footer-nav" className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Navigation</h2>
             <ul className="mt-5 space-y-3 text-sm">
-              {siteConfig.navLinks.map((link) => (
+              {siteConfig.menuLinks.slice(0, 7).map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-cream hover:underline underline-offset-4 decoration-gold/60">{link.label}</Link>
+                  <Link href={link.href} className="transition-colors hover:text-cream hover:underline underline-offset-4 decoration-gold/60">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -133,7 +144,9 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {pillars.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/actions#${p.id}`} className="transition-colors hover:text-cream hover:underline underline-offset-4 decoration-gold/60">{p.title}</Link>
+                  <Link href={`/actions#${p.id}`} className="transition-colors hover:text-cream hover:underline underline-offset-4 decoration-gold/60">
+                    {p.title}
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -7,6 +7,12 @@ import { pillars } from "@/data/pillars";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
+// Ordre affiché sur la page d'accueil : Leadership & Développement Personnel en avant + 3 autres domaines (4 au total)
+const FEATURED_IDS = ["leadership", "education", "formation", "sante"];
+const featuredPillars = FEATURED_IDS.map((id) => pillars.find((p) => p.id === id)).filter(
+  (p): p is NonNullable<typeof p> => Boolean(p)
+);
+
 export function Pillars() {
   return (
     <section aria-labelledby="pillars-title" className="py-20 md:py-32">
@@ -15,17 +21,21 @@ export function Pillars() {
           <SectionHeading
             id="pillars-title"
             align="left"
-            eyebrow="Domaines d'intervention"
-            title={<>Là où nous agissons, <span className="italic text-terre-light">chaque jour.</span></>}
-            description="De l'éducation à l'autonomisation, chaque programme répond aux besoins réels des communautés à la base."
+            eyebrow="Nos domaines"
+            title={
+              <>
+                Là où nous agissons, <span className="italic text-terre-light">chaque jour.</span>
+              </>
+            }
+            description="Des actions concrètes et ancrées dans les besoins réels des communautés à la base."
           />
           <Link href="/actions" className="btn btn-outline-dark shrink-0 self-start md:self-auto">
             Toutes nos actions <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
 
-        <ul className="grid auto-rows-[17rem] grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((pillar, i) => {
+        <ul className="grid auto-rows-[16rem] grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {featuredPillars.map((pillar, i) => {
             const big = i === 0;
             const Icon = pillar.icon;
             return (
@@ -34,7 +44,7 @@ export function Pillars() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: (i % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(big && "md:col-span-2 md:row-span-2")}
               >
                 <Link
@@ -61,7 +71,7 @@ export function Pillars() {
                   </span>
 
                   <div className="relative">
-                    <h3 className={cn("font-serif leading-tight text-cream", big ? "text-3xl md:text-4xl" : "text-xl")}>
+                    <h3 className={cn("font-serif font-bold leading-tight text-cream", big ? "text-3xl md:text-4xl" : "text-xl")}>
                       {pillar.title}
                     </h3>
                     <p className={cn("mt-2 text-sm leading-relaxed text-cream/85", big ? "max-w-md md:text-base" : "line-clamp-2")}>
@@ -78,20 +88,20 @@ export function Pillars() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="md:col-span-2"
           >
             <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gold p-7">
               <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-forest/10" />
-              <p className="relative max-w-sm font-serif text-2xl leading-snug text-forest md:text-3xl">
+              <p className="relative max-w-sm font-serif text-2xl font-bold leading-snug text-forest md:text-3xl">
                 Un projet vous parle ? Donnez-lui de l&apos;élan.
               </p>
               <div className="relative flex flex-wrap gap-3">
-                <Link href="/agir" className="btn btn-forest">
+                <Link href="/agir#don" className="btn btn-forest">
                   Soutenir un projet
                 </Link>
-                <Link href="/contact" className="btn border-[1.5px] border-forest/30 text-forest hover:border-forest">
-                  Proposer un partenariat
+                <Link href="/actions" className="btn border-[1.5px] border-forest/30 text-forest hover:border-forest">
+                  Découvrir tous nos domaines
                 </Link>
               </div>
             </div>

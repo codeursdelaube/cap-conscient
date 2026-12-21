@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin, Phone, Scale, Sprout, UsersRound } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { pillars } from "@/data/pillars";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 
 const values = [
@@ -92,13 +91,13 @@ export function About() {
             transition={{ duration: 0.9, delay: 0.45, ease }}
             className="absolute right-[8%] top-8 flex items-center gap-3 rounded-2xl bg-cream-soft/90 py-3 pl-3 pr-5 shadow-xl shadow-forest/10 ring-1 ring-forest/5 backdrop-blur-md"
           >
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold font-serif text-xl text-forest">
-              {pillars.length}
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold font-serif text-lg font-bold text-forest">
+              TG
             </span>
             <span className="text-sm font-semibold leading-tight text-forest">
-              domaines
+              Actions de
               <br />
-              d&apos;action
+              proximité
             </span>
           </motion.div>
 
