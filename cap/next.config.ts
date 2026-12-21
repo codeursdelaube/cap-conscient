@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  outputFileTracingIncludes: {
+    "/*": ["./prisma/certs/prod-ca-2021.crt"],
+  },
   images: {
     remotePatterns: [
       {
