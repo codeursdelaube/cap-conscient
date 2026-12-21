@@ -32,16 +32,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const prisma = getPrisma();
   let announcements: Announcement[] = [];
   let articles: NewsArticle[] = [];
-  let contentUnavailable = false;
+  let announcementsUnavailable = false;
+  let articlesUnavailable = false;
   try {
-    [announcements, articles] = await Promise.all([
-      prisma.announcement.findMany({ orderBy: { eventDate: "asc" }, take: 100 }),
-      prisma.newsArticle.findMany({ orderBy: { publishedAt: "desc" }, take: 100 }),
-    ]);
+    announcements = await prisma.announcement.findMany({ orderBy: { eventDate: "asc" }, take: 100 });
   } catch (error) {
-    contentUnavailable = true;
     const code = error && typeof error === "object" && "code" in error ? error.code : "unknown";
-    console.error("[publish] Failed to load announcements and news", { code });
+    console.error("[publish] Failed to load announcements", { code });
+    announcementsUnavailable = true;
+  }
+  try {
+    articles = await prisma.newsArticle.findMany({ orderBy: { publishedAt: "desc" }, take: 100 });
+  } catch (error) {
+    const code = error && typeof error === "object" && "code" in error ? error.code : "unknown";
+    console.error("[publish] Failed to load news", { code });
+    articlesUnavailable = true;
   }
 
   return (
@@ -57,7 +62,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </header>
         {ok && <p className="mt-6 rounded-xl bg-emerald-50 p-4 text-sm font-medium text-emerald-900">Publication mise à jour.</p>}
         {erreur && <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800">{errorMessages[erreur] ?? "Une erreur est survenue. Vérifiez les informations puis réessayez."}</p>}
-        {contentUnavailable && <p role="status" className="mt-6 rounded-xl border border-gold/20 bg-gold/10 p-4 text-sm text-forest">Le contenu de l’espace de gestion est momentanément indisponible. Veuillez réessayer dans quelques instants.</p>}
+        {(announcementsUnavailable || articlesUnavailable) && <p role="status" className="mt-6 rounded-xl border border-gold/20 bg-gold/10 p-4 text-sm text-forest">{announcementsUnavailable && articlesUnavailable ? "Les annonces et actualités sont momentanément indisponibles. Veuillez réessayer dans quelques instants." : announcementsUnavailable ? "Les annonces sont momentanément indisponibles. Les actualités restent accessibles." : "Les actualités sont momentanément indisponibles. Les annonces restent accessibles."}</p>}
 
         <section className="mt-10 grid gap-8 xl:grid-cols-2">
           <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
