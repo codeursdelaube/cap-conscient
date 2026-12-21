@@ -5,7 +5,8 @@ import Link from "next/link";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { useSplash } from "@/components/providers/SplashProvider";
-import { events, formatEventDate } from "@/data/events";
+import type { PublicAnnouncement } from "@/data/content";
+import { formatEventDate } from "@/data/events";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 
 const container: Variants = {
@@ -17,19 +18,19 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export function Hero() {
+export function Hero({ announcements }: { announcements: PublicAnnouncement[] }) {
   const { splashDone } = useSplash();
-  const [eventIndex, setEventIndex] = useState(0);
+  const [announcementIndex, setAnnouncementIndex] = useState(0);
 
   useEffect(() => {
-    if (events.length <= 1) return;
+    if (announcements.length <= 1) return;
     const timer = window.setInterval(() => {
-      setEventIndex((prev) => (prev + 1) % events.length);
+      setAnnouncementIndex((prev) => (prev + 1) % announcements.length);
     }, 7000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [announcements.length]);
 
-  const currentEvent = events[eventIndex];
+  const currentEvent = announcements[announcementIndex];
 
   return (
     <section aria-labelledby="hero-title" className="relative p-2 md:p-3">
@@ -105,17 +106,17 @@ export function Hero() {
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
                       Prochain rendez-vous
                     </p>
-                    {events.length > 1 && (
+                    {announcements.length > 1 && (
                       <div className="flex items-center gap-1.5" aria-label="Changer de rendez-vous">
-                        {events.map((ev, i) => (
+                        {announcements.map((ev, i) => (
                           <button
                             key={ev.id}
                             type="button"
-                            onClick={() => setEventIndex(i)}
+                            onClick={() => setAnnouncementIndex(i)}
                             aria-label={`Voir ${ev.title}`}
-                            aria-current={i === eventIndex ? "true" : undefined}
+                            aria-current={i === announcementIndex ? "true" : undefined}
                             className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                              i === eventIndex ? "w-5 bg-gold" : "w-1.5 bg-cream/35 hover:bg-cream/65"
+                              i === announcementIndex ? "w-5 bg-gold" : "w-1.5 bg-cream/35 hover:bg-cream/65"
                             }`}
                           />
                         ))}

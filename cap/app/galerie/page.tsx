@@ -18,7 +18,7 @@ export default function GaleriePage() {
           <h1 className="font-serif text-4xl md:text-6xl text-[#F5EEDC]">Nos moments partagés</h1>
         </div>
       </section>
-      <section className="bg-[#0A0A0A] py-20">
+      <section className="bg-[#FAF9F5] py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {galleryImages.map((img) => (

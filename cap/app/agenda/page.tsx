@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Events } from "@/components/sections/Events";
+import { getAnnouncements } from "@/data/content";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Agenda — CAP CONSCIENT",
@@ -7,7 +11,9 @@ export const metadata: Metadata = {
     "Retrouvez tous les prochains rendez-vous, journées et événements de CAP CONSCIENT à Lomé, Togo.",
 };
 
-export default function AgendaPage() {
+export default async function AgendaPage() {
+  await connection();
+  const announcements = await getAnnouncements();
   return (
     <>
       <section className="relative min-h-[36vh] flex items-end pb-14 overflow-hidden">
@@ -22,7 +28,7 @@ export default function AgendaPage() {
         </div>
       </section>
       <div className="bg-[#FAF6EC] py-10 md:py-14">
-        <Events />
+        <Events events={announcements} />
       </div>
     </>
   );

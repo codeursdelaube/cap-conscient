@@ -176,9 +176,12 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-8 text-xs sm:flex-row">
           <p>© {year} CAP CONSCIENT · Association humanitaire pour l&apos;éveil</p>
-          <Link href="/contact" className="inline-flex items-center gap-1 transition-colors hover:text-cream">
-            Nous écrire <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
+          <div className="flex items-center gap-5">
+            <Link href="/publish" className="transition-colors hover:text-cream">Espace équipe</Link>
+            <Link href="/contact" className="inline-flex items-center gap-1 transition-colors hover:text-cream">
+              Nous écrire <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
       </footer>

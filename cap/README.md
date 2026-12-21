@@ -46,6 +46,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Gestion des annonces et actualités
+
+Les annonces de l’agenda et du carrousel d’accueil, ainsi que les actualités,
+sont stockées dans Supabase avec Prisma 7. Renseigner `DATABASE_URL`,
+`DIRECT_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAIL`,
+`ADMIN_PASSWORD` et `ADMIN_SESSION_SECRET` dans `.env` en local et dans les
+variables d’environnement du serveur. Le certificat
+`prisma/certs/prod-ca-2021.crt` vérifie les connexions TLS à la base.
+
+L’interface du community manager est accessible sur `/publish`. Appliquer les
+migrations avec `npm run db:migrate`. Le seed facultatif `npm run db:seed`
+ajoute les contenus initiaux sans remplacer les contenus déjà présents. Les
+images d’actualité sont envoyées au bucket public Supabase `actualites`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

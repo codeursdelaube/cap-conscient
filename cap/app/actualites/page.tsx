@@ -1,36 +1,18 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Image from "next/image";
+import { getLatestNews } from "@/data/content";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Actualités — CAP CONSCIENT",
   description: "Les dernières nouvelles et articles de CAP CONSCIENT.",
 };
 
-const articles = [
-  {
-    image: "/education.jpg",
-    category: "Éducation & Alphabétisation",
-    date: "15 Nov. 2026",
-    title: "Inauguration de notre nouvelle salle d'alphabétisation à Adidogomé",
-    excerpt: "Grâce au soutien de nos partenaires, 40 adultes bénéficieront désormais de cours d'alphabétisation dans un cadre digne et adapté.",
-  },
-  {
-    image: "/santeprimaire.jpg",
-    category: "Santé Primaire",
-    date: "2 Nov. 2026",
-    title: "Campagne de prévention sanitaire : 500 enfants sensibilisés",
-    excerpt: "Notre équipe de santé communautaire a conduit une campagne de prévention dans 5 quartiers de Lomé, touchant plus de 500 enfants.",
-  },
-  {
-    image: "/autonomisation.png",
-    category: "Autonomisation",
-    date: "18 Oct. 2026",
-    title: "Formation en entrepreneuriat : 20 femmes créent leur coopérative",
-    excerpt: "À l'issue de notre programme de 3 mois, 20 femmes de la commune du Golfe 7 ont officiellement créé leur première coopérative agricole.",
-  },
-];
-
-export default function ActualitesPage() {
+export default async function ActualitesPage() {
+  await connection();
+  const articles = await getLatestNews();
   return (
     <>
       <section className="relative min-h-[40vh] flex items-end pb-16 overflow-hidden">
@@ -42,23 +24,30 @@ export default function ActualitesPage() {
       </section>
       <section className="bg-[#FAF9F5] py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-3 gap-6">
-            {articles.map((art, i) => (
-              <article key={i} className="bg-white rounded-xl overflow-hidden border border-[#06241A]/10 shadow-sm">
-                <div className="relative h-48 overflow-hidden">
-                  <Image src={art.image} alt={art.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-[10px] font-sans font-semibold tracking-widest uppercase bg-[#D4AF37]/15 text-[#D4AF37] px-3 py-1 rounded-full">{art.category}</span>
-                    <span className="text-[#CBBFA6] text-xs font-sans">{art.date}</span>
+          {articles.length === 0 ? (
+            <p className="py-12 text-center text-forest/70">Aucune actualité pour le moment.</p>
+          ) : (
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {articles.map((article) => (
+                <article id={article.slug} key={article.id} className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#06241A]/10 bg-white shadow-sm">
+                  <div className="relative h-56 overflow-hidden bg-forest/10">
+                    <Image src={article.imageUrl} alt={article.title} fill sizes="(max-width: 768px) 100vw, 33vw" unoptimized={article.imageUrl.startsWith("http")} className="object-cover" />
                   </div>
-                  <h3 className="font-serif text-xl text-[#06241A] leading-tight mb-3">{art.title}</h3>
-                  <p className="text-[#7A5A3E] font-sans text-sm leading-relaxed">{art.excerpt}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className="p-6">
+                    <div className="mb-4 flex flex-wrap items-center gap-3">
+                      <span className="rounded-full bg-[#D4AF37]/15 px-3 py-1 text-[10px] font-sans font-semibold uppercase tracking-widest text-[#896719]">{article.category}</span>
+                      <time dateTime={article.date} className="text-xs text-[#7A5A3E]">
+                        {new Date(`${article.date}T00:00:00.000Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}
+                      </time>
+                    </div>
+                    <h2 className="font-serif text-xl leading-tight text-[#06241A]">{article.title}</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-[#7A5A3E]">{article.excerpt}</p>
+                    {article.content !== article.excerpt && <div className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[#7A5A3E]">{article.content}</div>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </>

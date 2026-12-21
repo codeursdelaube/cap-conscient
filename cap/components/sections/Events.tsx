@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
-import { events, formatEventDate } from "@/data/events";
+import type { PublicAnnouncement } from "@/data/content";
+import { formatEventDate } from "@/data/events";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export function Events() {
+export function Events({ events }: { events: PublicAnnouncement[] }) {
   if (!events || events.length === 0) return null;
 
   return (
