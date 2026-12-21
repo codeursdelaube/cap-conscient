@@ -57,6 +57,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B58A25]">CAP CONSCIENT</p>
             <h1 className="mt-2 font-serif text-4xl text-forest">Gestion du contenu</h1>
             <p className="mt-2 text-forest/70">Annonces, agenda et actualités du site.</p>
+          <a href="/publish/export" className="mt-5 inline-flex rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-forest/85">
+            Exporter les inscriptions (Excel)
+          </a>
           </div>
           <form action={logOut}><button type="submit" className="rounded-full border border-forest/20 px-5 py-3 text-sm font-semibold text-forest">Se déconnecter</button></form>
         </header>

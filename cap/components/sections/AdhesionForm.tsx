@@ -13,6 +13,7 @@ import {
 import { pillars } from "@/data/pillars";
 import { STANDARD_PROFESSIONS } from "@/data/professions";
 import { siteConfig } from "@/data/site";
+import { saveRegistration } from "@/lib/save-registration";
 
 export function AdhesionForm() {
   const [fullName, setFullName] = useState("");
@@ -25,6 +26,7 @@ export function AdhesionForm() {
   const [motivation, setMotivation] = useState("");
 
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
   const [paymentNotice, setPaymentNotice] = useState(false);
 
@@ -73,27 +75,33 @@ export function AdhesionForm() {
       .join("\n");
   }
 
-  function handleSendWhatsApp() {
+  async function submitRegistration(destination: "whatsapp" | "email") {
     if (!validate()) return;
-    const text = encodeURIComponent(buildMessage());
-    const url = `${siteConfig.whatsapp}?text=${text}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSuccess(
-      "Votre demande d'adhésion a été préparée dans WhatsApp. Cliquez sur envoyer dans WhatsApp pour finaliser."
-    );
+    setSaving(true);
+    const whatsappWindow = destination === "whatsapp" ? window.open("about:blank", "_blank") : null;
+    try {
+      await saveRegistration({ type: "adhesion", fullName, email, phone, city, profession, domain, motivation });
+      if (destination === "whatsapp") {
+        const url = `${siteConfig.whatsapp}?text=${encodeURIComponent(buildMessage())}`;
+        if (whatsappWindow) whatsappWindow.location.href = url;
+        else window.open(url, "_blank", "noopener,noreferrer");
+        setSuccess("Votre demande est enregistrée. WhatsApp s'ouvre pour que vous puissiez envoyer le message.");
+      } else {
+        const subject = encodeURIComponent(`Demande d'adhésion — ${fullName.trim()}`);
+        const body = encodeURIComponent(buildMessage());
+        window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+        setSuccess("Votre demande est enregistrée. Votre messagerie va s'ouvrir.");
+      }
+    } catch (cause) {
+      whatsappWindow?.close();
+      setError(cause instanceof Error ? cause.message : "L'enregistrement a échoué. Réessayez.");
+    } finally {
+      setSaving(false);
+    }
   }
 
-  function handleSendEmail() {
-    if (!validate()) return;
-    const subject = encodeURIComponent(
-      `Demande d'adhésion — ${fullName.trim()}`
-    );
-    const body = encodeURIComponent(buildMessage());
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-    setSuccess(
-      `Votre messagerie s'ouvre avec votre demande destinée à ${siteConfig.email}.`
-    );
-  }
+  function handleSendWhatsApp() { void submitRegistration("whatsapp"); }
+  function handleSendEmail() { void submitRegistration("email"); }
 
   return (
     <div className="bg-white rounded-2xl border border-[#06241A]/10 shadow-sm p-6 sm:p-8 md:p-10">
@@ -275,19 +283,21 @@ export function AdhesionForm() {
             <button
               type="button"
               onClick={handleSendWhatsApp}
+              disabled={saving}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#06241A] text-[#F5EEDC] px-6 py-3.5 font-sans font-semibold text-sm hover:bg-[#0B3326] transition-colors cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 text-[#D4AF37]" />
-              Envoyer via WhatsApp
+              {saving ? "Enregistrement…" : "Envoyer via WhatsApp"}
             </button>
 
             <button
               type="button"
               onClick={handleSendEmail}
+              disabled={saving}
               className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#06241A] text-[#06241A] px-6 py-3.5 font-sans font-semibold text-sm hover:bg-[#06241A] hover:text-[#F5EEDC] transition-colors cursor-pointer"
             >
               <Mail className="w-4 h-4" />
-              Envoyer par e-mail
+              {saving ? "Enregistrement…" : "Envoyer par e-mail"}
             </button>
           </div>
 

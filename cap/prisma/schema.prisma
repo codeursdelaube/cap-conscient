@@ -37,3 +37,21 @@ model NewsArticle {
   @@index([published, publishedAt])
   @@map("news_articles")
 }
+
+model Registration {
+  id           String   @id @default(cuid())
+  type         String
+  fullName     String
+  email        String
+  phone        String
+  city         String   @default("")
+  profession   String   @default("")
+  domain       String   @default("")
+  availability String   @default("")
+  motivation   String   @default("") @db.Text
+  submittedAt  DateTime @default(now())
+
+  @@index([type, submittedAt])
+  @@index([submittedAt])
+  @@map("registrations")
+}
