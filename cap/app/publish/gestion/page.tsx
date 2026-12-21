@@ -57,7 +57,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </header>
         {ok && <p className="mt-6 rounded-xl bg-emerald-50 p-4 text-sm font-medium text-emerald-900">Publication mise à jour.</p>}
         {erreur && <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800">{errorMessages[erreur] ?? "Une erreur est survenue. Vérifiez les informations puis réessayez."}</p>}
-        {contentUnavailable && <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800">Impossible de charger les annonces et actualités. Vérifie DATABASE_URL sur Vercel et les migrations Supabase.</p>}
+        {contentUnavailable && <p role="status" className="mt-6 rounded-xl border border-gold/20 bg-gold/10 p-4 text-sm text-forest">Le contenu de l’espace de gestion est momentanément indisponible. Veuillez réessayer dans quelques instants.</p>}
 
         <section className="mt-10 grid gap-8 xl:grid-cols-2">
           <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
