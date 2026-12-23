@@ -17,6 +17,14 @@ interface SasPayWebhookEvent {
 
 const MAX_WEBHOOK_BYTES = 64 * 1024;
 
+/** Allows SasPay's dashboard to check that the configured endpoint is reachable. */
+export async function GET() {
+  return NextResponse.json(
+    { ok: true },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
+
 /**
  * SasPay Webhook Endpoint
  * Configure this URL in SasPay Dashboard > Developer > Webhooks:
