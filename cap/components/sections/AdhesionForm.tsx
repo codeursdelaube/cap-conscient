@@ -79,6 +79,7 @@ export function AdhesionForm() {
     if (!validate()) return;
     setSaving(true);
     const whatsappWindow = destination === "whatsapp" ? window.open("about:blank", "_blank") : null;
+    if (whatsappWindow) whatsappWindow.opener = null;
     try {
       await saveRegistration({ type: "adhesion", fullName, email, phone, city, profession, domain, motivation });
       if (destination === "whatsapp") {

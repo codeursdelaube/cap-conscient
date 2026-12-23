@@ -15,8 +15,15 @@ export async function logIn(formData: FormData) {
   const password = String(formData.get("password") ?? "").trim().normalize("NFC");
   const expectedEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const expectedPassword = process.env.ADMIN_PASSWORD?.trim().normalize("NFC");
-  if (!expectedEmail || !expectedPassword || !process.env.ADMIN_SESSION_SECRET) {
+  if (
+    !expectedEmail || expectedEmail.length > 254 ||
+    !expectedPassword || expectedPassword.length < 16 || expectedPassword.length > 1024 ||
+    !process.env.ADMIN_SESSION_SECRET || Buffer.byteLength(process.env.ADMIN_SESSION_SECRET, "utf8") < 32
+  ) {
     redirect("/publish?erreur=configuration");
+  }
+  if (email.length > 254 || password.length > 1024) {
+    redirect("/publish?erreur=identifiants");
   }
   if (email !== expectedEmail || !passwordsMatch(password, expectedPassword)) {
     redirect("/publish?erreur=identifiants");
@@ -92,6 +99,15 @@ async function uploadNewsImage(file: File) {
   if (!baseUrl || !secretKey) throw new Error("La configuration Supabase Storage est incomplète.");
   if (!file.size || file.size > 5 * 1024 * 1024) throw new Error("L’image doit faire 5 Mo maximum.");
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Formats acceptés : JPG, PNG ou WebP.");
+
+  const signature = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const isJpeg = file.type === "image/jpeg" && signature[0] === 0xff && signature[1] === 0xd8 && signature[2] === 0xff;
+  const isPng = file.type === "image/png" &&
+    signature.slice(0, 8).join(",") === "137,80,78,71,13,10,26,10";
+  const isWebp = file.type === "image/webp" &&
+    new TextDecoder().decode(signature.slice(0, 4)) === "RIFF" &&
+    new TextDecoder().decode(signature.slice(8, 12)) === "WEBP";
+  if (!isJpeg && !isPng && !isWebp) throw new Error("Le fichier ne correspond pas à un format image accepté.");
 
   const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const objectPath = `${new Date().getUTCFullYear()}/${randomUUID()}.${extension}`;

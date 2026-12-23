@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSasPayConfig, verifySasPayWebhookSignature } from "@/lib/saspay";
+import { verifySasPayWebhookSignature } from "@/lib/saspay";
 
 interface SasPayWebhookEvent {
   event?: string;
@@ -15,13 +15,15 @@ interface SasPayWebhookEvent {
   };
 }
 
+const MAX_WEBHOOK_BYTES = 64 * 1024;
+
 /**
  * SasPay Webhook Endpoint
  * Configure this URL in SasPay Dashboard > Developer > Webhooks:
  *   https://votre-domaine.com/api/webhooks/saspay
  */
 export async function POST(request: NextRequest) {
-  const { webhookSecret } = getSasPayConfig();
+  const webhookSecret = process.env.SASPAY_WEBHOOK_SECRET?.trim() ?? "";
 
   if (!webhookSecret) {
     console.error("[SasPay Webhook] SASPAY_WEBHOOK_SECRET is not configured.");
@@ -31,8 +33,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Read raw request body before any JSON parsing (required for HMAC verification)
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_WEBHOOK_BYTES) {
+    return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+  }
+
+  // Read raw request body before any JSON parsing (required for HMAC verification).
   const rawBody = await request.text();
+  if (new TextEncoder().encode(rawBody).byteLength > MAX_WEBHOOK_BYTES) {
+    return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+  }
   const signatureHeader = request.headers.get("x-webhook-signature");
   const timestampHeader = request.headers.get("x-webhook-timestamp");
 
@@ -58,34 +68,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
   }
 
-  const eventType = event.event ?? event.type ?? "unknown";
-  const tx = event.data;
-
-  switch (eventType) {
-    case "transaction.created":
-      console.info("[SasPay] Transaction créée:", tx?.id, tx?.amount, tx?.currency);
-      break;
-    case "transaction.success":
-      console.info(
-        "[SasPay] Don confirmé:",
-        tx?.id,
-        tx?.amount,
-        tx?.currency,
-        tx?.customer_email ?? ""
-      );
-      break;
-    case "transaction.failed":
-      console.warn("[SasPay] Transaction échouée:", tx?.id);
-      break;
-    case "transaction.cancelled":
-      console.info("[SasPay] Transaction annulée:", tx?.id);
-      break;
-    case "webhook.test":
-      console.info("[SasPay] Événement webhook.test reçu avec succès.");
-      break;
-    default:
-      console.info("[SasPay] Événement reçu:", eventType, tx?.id ?? "");
+  if (!event || typeof event !== "object" || Array.isArray(event)) {
+    return NextResponse.json({ error: "Invalid event payload" }, { status: 400 });
   }
 
-  return NextResponse.json({ received: true, event: eventType });
+  const eventTypeValue = event.event ?? event.type;
+  const eventType = typeof eventTypeValue === "string" && eventTypeValue.length <= 80
+    ? eventTypeValue
+    : "unknown";
+
+  console.info("[SasPay] Signed webhook received", { eventType });
+
+  return NextResponse.json({ received: true });
 }

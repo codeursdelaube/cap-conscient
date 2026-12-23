@@ -25,12 +25,13 @@ export function ContactForm() {
       message,
     ].join("\n");
     const url = `${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`;
-    const whatsappWindow = window.open(url, "_blank");
+    const whatsappWindow = window.open("about:blank", "_blank");
     if (!whatsappWindow) {
       setSuccess("Autorisez l’ouverture de WhatsApp dans votre navigateur puis réessayez.");
       return;
     }
     whatsappWindow.opener = null;
+    whatsappWindow.location.replace(url);
 
     setSuccess("WhatsApp s’ouvre avec votre message. Vérifiez-le puis appuyez sur Envoyer.");
     setFullName("");

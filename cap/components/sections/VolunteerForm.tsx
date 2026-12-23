@@ -79,6 +79,7 @@ export function VolunteerForm() {
     if (!validate()) return;
     setSaving(true);
     const whatsappWindow = destination === "whatsapp" ? window.open("about:blank", "_blank") : null;
+    if (whatsappWindow) whatsappWindow.opener = null;
     try {
       await saveRegistration({ type: "benevolat", fullName, email, phone, city, profession, domain, availability, motivation });
       if (destination === "whatsapp") {

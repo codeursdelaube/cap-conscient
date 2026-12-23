@@ -1,5 +1,5 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 
@@ -8,7 +8,9 @@ const maxAge = 60 * 60 * 24 * 7;
 
 function sign(value: string) {
   const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!secret) throw new Error("ADMIN_SESSION_SECRET n’est pas configurée.");
+  if (!secret || Buffer.byteLength(secret, "utf8") < 32) {
+    throw new Error("ADMIN_SESSION_SECRET doit contenir au moins 32 octets aléatoires.");
+  }
   return createHmac("sha256", secret).update(value).digest("hex");
 }
 
@@ -45,7 +47,7 @@ export async function clearAdminSession() {
 }
 
 export function passwordsMatch(candidate: string, expected: string) {
-  const left = Buffer.from(candidate);
-  const right = Buffer.from(expected);
-  return left.length === right.length && timingSafeEqual(left, right);
+  const left = createHash("sha256").update(candidate).digest();
+  const right = createHash("sha256").update(expected).digest();
+  return timingSafeEqual(left, right);
 }
