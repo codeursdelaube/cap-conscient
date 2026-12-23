@@ -156,6 +156,18 @@ export function DonationBox() {
   const effectiveAmount = customAmount ? Number(customAmount) : amount;
   const canStartAnotherPayment = !paymentId || !isActivePaymentStatus(paymentStatus);
 
+  function startAnotherDonation() {
+    attemptRef.current = null;
+    try { window.sessionStorage.removeItem(ATTEMPT_STORAGE_KEY); } catch { /* Storage may be unavailable. */ }
+    setPaymentId(null);
+    setPaymentStatus(null);
+    setInstructions("");
+    setCheckoutUrl(null);
+    setHostedCheckout(false);
+    setPaymentMethod("choose");
+    setError(null);
+  }
+
   async function handleDonate(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
@@ -240,7 +252,20 @@ export function DonationBox() {
         </p>
       </div>
 
-      {paymentId && paymentStatus && (
+      {paymentId && paymentStatus === "SUCCESS" && (
+        <section className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-6 py-8 text-center" role="status" aria-live="polite">
+          <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-700" aria-hidden="true" />
+          <h3 className="mt-4 font-serif text-2xl font-bold text-[#06241A]">Merci pour votre don !</h3>
+          <p className="mx-auto mt-2 max-w-md font-sans text-sm leading-relaxed text-[#4A3223]">
+            Votre paiement est confirmÃ©. Votre soutien aide CAP CONSCIENT Ã  poursuivre ses actions. Merci de votre gÃ©nÃ©rositÃ©.
+          </p>
+          <button type="button" onClick={startAnotherDonation} className="mt-6 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#06241A] px-6 py-3 font-sans text-sm font-semibold text-[#F5EEDC] transition hover:bg-[#123B2E]">
+            <Heart className="h-4 w-4" /> Faire un autre don
+          </button>
+        </section>
+      )}
+
+      {paymentId && paymentStatus && paymentStatus !== "SUCCESS" && (
         <div className={`mb-6 flex items-start gap-3 rounded-xl border p-5 ${paymentStatus === "SUCCESS" ? "border-emerald-200 bg-emerald-50" : "border-[#06241A]/15 bg-[#06241A]/5"}`} role="status" aria-live="polite">
           {isActivePaymentStatus(paymentStatus) ? <Loader2 className="mt-0.5 h-6 w-6 shrink-0 animate-spin text-[#7A5C0F]" /> : <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#06241A]" />}
           <div>
@@ -252,7 +277,7 @@ export function DonationBox() {
         </div>
       )}
 
-      {paymentMethod === "choose" && (
+      {paymentMethod === "choose" && paymentStatus !== "SUCCESS" && (
         <div className="grid gap-4 sm:grid-cols-2" aria-label="Choix du moyen de paiement">
           <button type="button" onClick={() => { setPaymentMethod("mobile"); setError(null); }} className="flex min-h-24 cursor-pointer items-center gap-4 rounded-2xl border border-[#06241A]/15 bg-[#F8F5EE] p-5 text-left transition hover:border-[#D4AF37]">
             <Smartphone className="h-7 w-7 shrink-0 text-[#7A5C0F]" />
@@ -265,7 +290,7 @@ export function DonationBox() {
         </div>
       )}
 
-      {paymentMethod !== "choose" && <form onSubmit={handleDonate} className="space-y-6">
+      {paymentMethod !== "choose" && paymentStatus !== "SUCCESS" && <form onSubmit={handleDonate} className="space-y-6">
         <button type="button" onClick={() => { setPaymentMethod("choose"); setError(null); }} className="cursor-pointer text-sm font-semibold text-[#7A5C0F] underline underline-offset-4">← Changer de moyen de paiement</button>
         <div>
           <label className="mb-3 block font-sans text-xs font-semibold uppercase tracking-wider text-[#06241A]">Montant du don ({currency})</label>
